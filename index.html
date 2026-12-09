@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Puff Zone | متجر الـ Vapes الجاهزة</title>
 
+  <!-- وسوم الوصف والمشاركة (Open Graph) وأيقونة المتصفح (Favicon) -->
+  <meta
+    name="description"
+    content="متجر Puff Zone لأرقى الـ Vapes الجاهزة الأصلية بنكهات متنوعة وثبات يدوم، اطلب مباشرة عبر واتساب."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Puff Zone | متجر الـ Vapes الجاهزة" />
+  <meta
+    property="og:description"
+    content="تصفح أحدث إصدارات الشركات العالمية من الـ Vapes الجاهزة الأصلية واستعرض المواصفات الكاملة واطلب بخطوة واحدة."
+  />
+  <meta property="og:url" content="https://abod505.github.io/puff-zone/" />
+  <meta property="og:image" content="https://abod505.github.io/puff-zone/images/logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#0A0A0F" />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="apple-touch-icon" href="images/logo.jpg" />
+
   <!-- استيراد خط عربي عصري (Cairo) من Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,7 +76,7 @@
 
     /* تأثير الزجاج الشفاف للأشرطة الثابتة */
     .glass-bar {
-      background: rgba(10, 10, 15, 0.78);
+      background: rgba(10, 10, 15, 0.82);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
@@ -73,7 +91,8 @@
     }
 
     /* إزاحة التمرير التلقائي لأقسام الشركات حتى لا يغطيها الشريط الثابت */
-    .brand-section {
+    .brand-section,
+    #searchFilterSection {
       scroll-margin-top: 145px;
     }
 
@@ -81,6 +100,16 @@
     .dir-ltr {
       direction: ltr;
       unicode-bidi: isolate;
+    }
+
+    /* حركة تمييز خفيفة عند الانتقال لشريط البحث من الشريط العلوي */
+    @keyframes searchPulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.55); }
+      70% { box-shadow: 0 0 0 12px rgba(6, 182, 212, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+    }
+    .search-focus-pulse {
+      animation: searchPulseRing 0.9s ease-out;
     }
   </style>
 </head>
@@ -145,38 +174,282 @@
 
   <!-- ==================== 2. الشريط العلوي (Navbar) ==================== -->
   <header class="sticky top-0 z-40 glass-bar border-b border-white/[0.08]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
-      <!-- شعار المتجر أو اسمه التلقائي -->
-      <a href="#top" class="flex items-center gap-3 group focus:outline-none">
-        <div id="navLogoContainer" class="flex items-center gap-3">
-          <!-- يتم تعبئته تلقائياً من storeConfig -->
-        </div>
-      </a>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-[72px] flex items-center justify-between gap-2 sm:gap-4">
+      <!-- يمين الشريط: زر القائمة للموبايل + شعار المتجر -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <!-- زر فتح القائمة على الهواتف والأجهزة اللوحية -->
+        <button
+          id="mobileMenuToggleBtn"
+          type="button"
+          aria-label="فتح القائمة الرئيسية"
+          aria-expanded="false"
+          class="lg:hidden w-10 h-10 rounded-xl glass-card hover:border-purple-400/50 flex items-center justify-center text-slate-200 hover:text-white transition-all active:scale-95 cursor-pointer shrink-0"
+        >
+          <svg id="mobileMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="mobileMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
 
-      <!-- زر سلة الطلبات مع العداد والمجموع بالدولار -->
-      <button
-        id="openCartBtn"
-        type="button"
-        class="relative flex items-center gap-2.5 sm:gap-3 px-3.5 sm:px-4 py-2.5 rounded-2xl glass-card hover:border-cyan-400/50 hover:shadow-neon-cyan transition-all duration-200 active:scale-95 cursor-pointer"
-        aria-label="فتح سلة الطلبات"
-      >
-        <div class="relative flex items-center justify-center">
-          <svg class="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        <!-- شعار المتجر (زر يعيدك للصفحة الرئيسية) -->
+        <a
+          href="#top"
+          onclick="navigateToHome(event)"
+          class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0"
+        >
+          <div id="navLogoContainer" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <!-- يتم تعبئته تلقائياً من storeConfig مع شعارك -->
+          </div>
+        </a>
+      </div>
+
+      <!-- وسط الشريط: روابط التنقل الرئيسية (تظهر على الشاشات الكبيرة) -->
+      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-1 xl:gap-2">
+        <button
+          type="button"
+          onclick="navigateToHome(event)"
+          class="px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-200 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer"
+        >
+          الصفحة الرئيسية
+        </button>
+
+        <button
+          type="button"
+          onclick="navigateToAllProducts(event)"
+          class="px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-200 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer"
+        >
+          جميع المنتجات
+        </button>
+
+        <!-- قائمة منسدلة: تسوق حسب الماركة -->
+        <div class="relative nav-dropdown-wrapper">
+          <button
+            id="brandsDropdownBtn"
+            type="button"
+            onclick="toggleNavDropdown('brandsDropdownMenu', 'brandsDropdownArrow', event)"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-200 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer"
+          >
+            <span>تسوق حسب الماركة</span>
+            <svg id="brandsDropdownArrow" class="w-4 h-4 text-cyan-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div
+            id="brandsDropdownMenu"
+            class="nav-dropdown-menu hidden absolute top-full right-0 mt-2.5 w-60 rounded-2xl bg-[#11111C]/95 backdrop-blur-2xl border border-white/15 shadow-2xl p-2 z-50"
+          >
+            <div id="desktopBrandsDropdownList" class="space-y-1 max-h-72 overflow-y-auto">
+              <!-- يتم تعبئة الماركات تلقائياً من products.json -->
+            </div>
+          </div>
+        </div>
+
+        <!-- قائمة منسدلة: من نحن (تتضمن رابط إنستغرام المتجر) -->
+        <div class="relative nav-dropdown-wrapper">
+          <button
+            id="aboutDropdownBtn"
+            type="button"
+            onclick="toggleNavDropdown('aboutDropdownMenu', 'aboutDropdownArrow', event)"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-extrabold text-slate-200 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer"
+          >
+            <span>من نحن</span>
+            <svg id="aboutDropdownArrow" class="w-4 h-4 text-purple-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+
+          <div
+            id="aboutDropdownMenu"
+            class="nav-dropdown-menu hidden absolute top-full right-0 mt-2.5 w-64 rounded-2xl bg-[#11111C]/95 backdrop-blur-2xl border border-white/15 shadow-2xl p-2.5 z-50 space-y-1.5"
+          >
+            <button
+              type="button"
+              onclick="openAboutModal()"
+              class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl hover:bg-white/[0.07] text-right transition-colors cursor-pointer"
+            >
+              <span class="w-8 h-8 rounded-lg bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-purple-300 shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs font-extrabold text-white">عن متجر Puff Zone</p>
+                <p class="text-[11px] text-slate-400">تعرف علينا وعلى منتجاتنا</p>
+              </div>
+            </button>
+
+            <a
+              id="navInstagramLink"
+              href="https://www.instagram.com/puffzone05/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="closeAllNavDropdowns(); return openInstagramApp(event);"
+              class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-gradient-to-l from-pink-500/15 to-purple-500/15 hover:from-pink-500/25 hover:to-purple-500/25 border border-pink-400/25 text-right transition-all"
+            >
+              <span class="w-8 h-8 rounded-lg bg-pink-500/20 border border-pink-400/35 flex items-center justify-center text-pink-400 shrink-0">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs font-extrabold text-pink-200">صفحة إنستغرام</p>
+                <p class="text-[11px] text-slate-300 dir-ltr text-right">@puffzone05</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <!-- يسار الشريط: أزرار البحث + المفضلة + سلة الطلبات -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <!-- زر البحث السريع -->
+        <button
+          id="navSearchBtn"
+          type="button"
+          onclick="focusSearchBar()"
+          aria-label="البحث عن منتج"
+          title="بحث"
+          class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl glass-card hover:border-cyan-400/50 hover:shadow-neon-cyan flex items-center justify-center text-slate-200 hover:text-cyan-300 transition-all duration-200 active:scale-95 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+
+        <!-- زر قائمة المفضلة -->
+        <button
+          id="openWishlistBtn"
+          type="button"
+          onclick="openWishlistModal()"
+          aria-label="قائمة المفضلة"
+          title="قائمة المفضلة"
+          class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl glass-card hover:border-rose-400/50 hover:text-rose-300 flex items-center justify-center text-slate-200 transition-all duration-200 active:scale-95 cursor-pointer"
+        >
+          <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
           </svg>
           <span
-            id="navCartCount"
-            class="absolute -top-2 -right-2 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-[11px] font-black text-white flex items-center justify-center shadow-md"
+            id="navWishlistCount"
+            class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-[11px] font-black text-white items-center justify-center shadow-md"
           >
             0
           </span>
+        </button>
+
+        <!-- زر سلة الطلبات مع العداد والمجموع بالدولار -->
+        <button
+          id="openCartBtn"
+          type="button"
+          class="relative flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl glass-card hover:border-cyan-400/50 hover:shadow-neon-cyan transition-all duration-200 active:scale-95 cursor-pointer"
+          aria-label="فتح سلة الطلبات"
+        >
+          <div class="relative flex items-center justify-center">
+            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span
+              id="navCartCount"
+              class="absolute -top-2 -right-2 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-[11px] font-black text-white flex items-center justify-center shadow-md"
+            >
+              0
+            </span>
+          </div>
+
+          <div class="flex flex-col items-start leading-tight">
+            <span class="text-[11px] text-slate-400 font-semibold hidden sm:block">سلة الطلبات</span>
+            <span id="navCartTotal" class="text-xs sm:text-base font-black text-white dir-ltr">$0.00</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- القائمة المنسدلة للهواتف (Mobile Menu) -->
+    <div
+      id="mobileNavMenu"
+      class="hidden lg:hidden border-t border-white/10 bg-[#0C0C15]/95 backdrop-blur-2xl"
+    >
+      <div class="max-w-7xl mx-auto px-4 py-4 space-y-2">
+        <button
+          type="button"
+          onclick="navigateToHome(event); closeMobileMenu();"
+          class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-sm font-extrabold text-white transition-colors cursor-pointer"
+        >
+          <span>الصفحة الرئيسية</span>
+          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          onclick="navigateToAllProducts(event); closeMobileMenu();"
+          class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-sm font-extrabold text-white transition-colors cursor-pointer"
+        >
+          <span>جميع المنتجات</span>
+          <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+          </svg>
+        </button>
+
+        <!-- تسوق حسب الماركة (للهواتف) -->
+        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleMobileAccordion('mobileBrandsList', 'mobileBrandsArrow')"
+            class="w-full flex items-center justify-between px-4 py-3 text-sm font-extrabold text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+          >
+            <span>تسوق حسب الماركة</span>
+            <svg id="mobileBrandsArrow" class="w-4 h-4 text-cyan-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="mobileBrandsList" class="hidden px-3 pb-3 pt-1 flex flex-wrap gap-2">
+            <!-- يتم تعبئة الماركات تلقائياً -->
+          </div>
         </div>
 
-        <div class="flex flex-col items-start leading-tight">
-          <span class="text-[11px] text-slate-400 font-semibold hidden sm:block">سلة الطلبات</span>
-          <span id="navCartTotal" class="text-sm sm:text-base font-black text-white dir-ltr">$0.00</span>
+        <!-- من نحن (للهواتف مع رابط إنستغرام مباشر للتطبيق) -->
+        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] overflow-hidden">
+          <button
+            type="button"
+            onclick="toggleMobileAccordion('mobileAboutContent', 'mobileAboutArrow')"
+            class="w-full flex items-center justify-between px-4 py-3 text-sm font-extrabold text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+          >
+            <span>من نحن</span>
+            <svg id="mobileAboutArrow" class="w-4 h-4 text-purple-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div id="mobileAboutContent" class="hidden px-3 pb-3 pt-1 space-y-2">
+            <button
+              type="button"
+              onclick="closeMobileMenu(); openAboutModal();"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] text-right text-xs font-bold text-slate-200 transition-colors cursor-pointer"
+            >
+              نبذة عن متجر Puff Zone
+            </button>
+            <a
+              id="mobileInstagramLink"
+              href="https://www.instagram.com/puffzone05/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="closeMobileMenu(); return openInstagramApp(event);"
+              class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gradient-to-l from-pink-500/20 to-purple-500/20 border border-pink-400/30 text-xs font-extrabold text-pink-200"
+            >
+              <span class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+                <span>صفحتنا على إنستغرام</span>
+              </span>
+              <span class="dir-ltr text-[11px] text-pink-300">@puffzone05</span>
+            </a>
+          </div>
         </div>
-      </button>
+      </div>
     </div>
   </header>
 
@@ -209,6 +482,7 @@
           <div class="pt-2 flex justify-center">
             <a
               href="#brands-catalog"
+              onclick="navigateToAllProducts(event)"
               class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 shadow-neon-mix transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
             >
               <span>تصفح الـ Vapes</span>
@@ -238,8 +512,82 @@
     </div>
   </nav>
 
+  <!-- ==================== 4.5 شريط البحث والفلترة والترتيب ==================== -->
+  <section id="searchFilterSection" class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
+    <div id="searchFilterBox" class="rounded-3xl glass-card p-4 sm:p-5 border border-white/10 space-y-3">
+      <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
+        <!-- حقل البحث -->
+        <div class="relative flex-1">
+          <svg class="w-5 h-5 text-cyan-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="productSearchInput"
+            type="search"
+            placeholder="ابحث باسم الـ Vape، النكهة، أو الشركة (مثال: بطيخ، توت، VOZOL)..."
+            class="w-full pr-11 pl-10 py-3 rounded-2xl bg-white/[0.05] border border-white/10 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-400 transition-colors"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearSearchInput()"
+            aria-label="مسح البحث"
+            class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg bg-white/10 hover:bg-rose-500/30 text-slate-300 hover:text-white items-center justify-center transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- أدوات الفلترة والترتيب -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+          <!-- زر فلتر المتوفر فقط -->
+          <button
+            id="inStockFilterBtn"
+            type="button"
+            onclick="toggleInStockFilter()"
+            aria-pressed="false"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold border bg-white/[0.04] border-white/10 text-slate-300 hover:bg-white/[0.08] hover:text-white transition-all active:scale-95 cursor-pointer"
+          >
+            <span id="inStockFilterDot" class="w-2.5 h-2.5 rounded-full bg-slate-500 transition-colors"></span>
+            <span>المتوفر فقط</span>
+          </button>
+
+          <!-- قائمة الترتيب حسب السعر -->
+          <div class="relative flex-1 sm:flex-none">
+            <select
+              id="sortProductsSelect"
+              aria-label="ترتيب المنتجات"
+              class="w-full sm:w-auto appearance-none pl-9 pr-4 py-3 rounded-2xl bg-[#131320] border border-white/10 focus:border-purple-400 focus:outline-none text-xs sm:text-sm font-bold text-slate-200 cursor-pointer transition-colors"
+            >
+              <option value="default">الترتيب: الافتراضي</option>
+              <option value="price-asc">السعر: الأقل أولاً</option>
+              <option value="price-desc">السعر: الأعلى أولاً</option>
+            </select>
+            <svg class="w-4 h-4 text-purple-400 pointer-events-none absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط حالة النتائج عند تفعيل البحث أو الفلترة -->
+      <div id="activeFilterStatus" class="hidden pt-2 border-t border-white/[0.07] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="filterResultsCount" class="font-bold text-cyan-300"></span>
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="px-3 py-1 rounded-lg bg-white/[0.06] hover:bg-rose-500/20 border border-white/10 text-slate-200 hover:text-rose-200 font-bold transition-colors cursor-pointer"
+        >
+          إعادة ضبط الفلاتر
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== 5. عرض المنتجات شركة تلو الأخرى ==================== -->
-  <main id="brands-catalog" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-14 sm:space-y-20">
+  <main id="brands-catalog" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14 sm:space-y-20">
     <!-- يتم توليد أقسام الشركات والمنتجات تلقائياً هنا -->
   </main>
 
@@ -289,13 +637,14 @@
           </p>
         </div>
 
-        <!-- روابط التواصل (واتساب وإنستغرام) -->
+        <!-- رابط إنستغرام (يفتح التطبيق مباشرة على الموبايل) -->
         <div class="flex flex-wrap items-center justify-center gap-3">
           <a
             id="footerInstagramLink"
-            href="https://www.instagram.com/puffzone05?bqrl=aWcyaWU4a28xeTI="
+            href="https://www.instagram.com/puffzone05/"
             target="_blank"
             rel="noopener noreferrer"
+            onclick="return openInstagramApp(event)"
             class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl glass-card hover:border-pink-400/50 text-sm font-bold text-slate-200 hover:text-pink-300 transition-all"
           >
             <svg class="w-5 h-5 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
@@ -460,9 +809,138 @@
   <!-- إشعار صغير منبثق (Toast) بدل نوافذ المتصفح التقليدية -->
   <div
     id="toastContainer"
-    class="fixed top-[84px] left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300"
+    class="fixed top-[84px] left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300"
   >
     <div id="toastMessage" class="px-5 py-2.5 rounded-2xl bg-[#151522]/95 border border-cyan-500/40 text-xs sm:text-sm font-bold text-white shadow-neon-cyan backdrop-blur-xl"></div>
+  </div>
+
+  <!-- ==================== 8.2 صفحة قائمة المفضلة (Wishlist Page Modal) ==================== -->
+  <div
+    id="wishlistModal"
+    class="fixed inset-0 z-[43] hidden opacity-0 transition-opacity duration-300 bg-[#0A0A0F]/97 backdrop-blur-2xl overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="wishlistPageTitle"
+  >
+    <!-- توهج خلفي -->
+    <div class="pointer-events-none fixed top-12 right-12 w-80 h-80 rounded-full bg-rose-600/15 blur-[130px]"></div>
+    <div class="pointer-events-none fixed bottom-12 left-12 w-80 h-80 rounded-full bg-purple-600/15 blur-[130px]"></div>
+
+    <!-- الشريط العلوي لصفحة المفضلة -->
+    <div class="sticky top-0 z-20 glass-bar border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <button
+          id="closeWishlistBtn"
+          type="button"
+          onclick="closeWishlistModal()"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-sm font-bold text-white transition-all active:scale-95 cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+          <span>العودة للمتجر</span>
+        </button>
+
+        <button
+          id="clearWishlistBtn"
+          type="button"
+          onclick="clearAllWishlist()"
+          class="hidden px-3.5 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-xs font-extrabold text-rose-300 transition-colors cursor-pointer"
+        >
+          تفريغ المفضلة
+        </button>
+      </div>
+    </div>
+
+    <!-- ترويسة صفحة المفضلة -->
+    <div class="relative z-10 border-b border-white/[0.08] bg-gradient-to-l from-purple-950/40 via-[#0F0F1A]/80 to-rose-950/35">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 text-center space-y-3">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-500/15 border border-rose-400/30 text-xs font-extrabold text-rose-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
+          <span>قائمتك الخاصة</span>
+        </div>
+
+        <h1 id="wishlistPageTitle" class="text-3xl sm:text-4xl font-black text-white">
+          قائمة
+          <span class="bg-gradient-to-l from-rose-400 via-pink-400 to-purple-400 bg-clip-text text-transparent">
+            المفضلة
+          </span>
+        </h1>
+
+        <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto leading-relaxed">
+          كل المنتجات التي أعجبتك في مكان واحد — جاهزة للطلب وقت ما تقرر، احذف أي منتج بضغطة، أو أضفه للسلة مباشرة.
+        </p>
+      </div>
+    </div>
+
+    <!-- محتوى قائمة المفضلة (حالة فارغة أو شبكة المنتجات المفضلة) -->
+    <div id="wishlistModalContent" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 pb-28">
+      <!-- يتم تعبئته ديناميكياً -->
+    </div>
+  </div>
+
+  <!-- ==================== 8.3 نافذة من نحن (About Us Modal) ==================== -->
+  <div
+    id="aboutModal"
+    class="fixed inset-0 z-[48] hidden opacity-0 transition-opacity duration-300 items-center justify-center p-4 bg-black/80 backdrop-blur-xl"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="aboutModalTitle"
+  >
+    <div class="relative w-full max-w-lg rounded-3xl glass-card bg-[#11111C]/95 p-6 sm:p-8 border border-purple-500/30 shadow-neon-mix space-y-6">
+      <button
+        type="button"
+        onclick="closeAboutModal()"
+        aria-label="إغلاق نافذة من نحن"
+        class="absolute top-4 left-4 w-9 h-9 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div class="space-y-2 pt-1">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/35 text-xs font-extrabold text-purple-300">
+          من نحن
+        </span>
+        <h2 id="aboutModalTitle" class="text-2xl font-black text-white">
+          متجر <span class="bg-gradient-to-l from-purple-400 to-cyan-400 bg-clip-text text-transparent">Puff Zone</span>
+        </h2>
+      </div>
+
+      <p class="text-sm text-slate-300 leading-relaxed">
+        متجر <strong class="text-white">Puff Zone</strong> متخصص بتوفير أحدث وأفضل إصدارات الـ Disposable Vapes الجاهزة الأصلية 100% من أبرز الشركات العالمية، مع نكهات مختارة بعناية، أسعار واضحة، وتجربة طلب سهلة وسريعة مباشرة عبر واتساب.
+      </p>
+
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+          <p class="text-sm font-black text-cyan-300">أصلي 100%</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">منتجات مضمونة وثابتة</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+          <p class="text-sm font-black text-purple-300">تحديث مستمر</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">أحدث النكهات والماركات</p>
+        </div>
+      </div>
+
+      <!-- زر متابعة إنستغرام (يفتح تطبيق إنستغرام مباشرة على الموبايل) -->
+      <div class="pt-1 space-y-2.5">
+        <a
+          id="aboutInstagramLink"
+          href="https://www.instagram.com/puffzone05/"
+          target="_blank"
+          rel="noopener noreferrer"
+          onclick="return openInstagramApp(event)"
+          class="w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm text-white bg-gradient-to-r from-pink-600 via-fuchsia-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 shadow-lg shadow-pink-500/20 flex items-center justify-center gap-2.5 transition-all active:scale-95"
+        >
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+          </svg>
+          <span>تابعنا على إنستغرام</span>
+          <span class="dir-ltr text-xs bg-black/25 px-2 py-0.5 rounded-lg">@puffzone05</span>
+        </a>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== 8.5 صفحة تفاصيل السحبة (Product Detail Page) ==================== -->
@@ -491,7 +969,9 @@
           <span>العودة للمتجر</span>
         </button>
 
-        <span id="detailHeaderBrand" class="px-3.5 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/35 text-xs font-extrabold text-purple-300 tracking-wide"></span>
+        <div class="flex items-center gap-2">
+          <span id="detailHeaderBrand" class="px-3.5 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/35 text-xs font-extrabold text-purple-300 tracking-wide"></span>
+        </div>
       </div>
     </div>
 
@@ -508,23 +988,23 @@
      *    عدّل هذه القيم فقط لتخصيص متجرك بالكامل من مكان واحد
      *************************************************************************/
     const storeConfig = {
-      storeName: "Puff Zone",               // اسم المتجر (يظهر تلقائياً عند عدم وجود صورة شعار)
-      logoUrl: "images/logo.jpg",           // مسار صورة الشعار (ضع صورتك داخل مجلد images باسم logo.jpg)
-      whatsappNumber: "963947884216",       // رقم الواتساب بصيغة دولية بدون + أو فراغات
-      whatsappDisplay: "+963 947 884 216",  // شكل عرض الرقم في التذييل
-      instagramUrl: "https://www.instagram.com/puffzone05?bqrl=aWcyaWU4a28xeTI=", // رابط صفحة الإنستغرام
-      currencySymbol: "$",                  // رمز العملة
-      productsDataUrl: "products.json",     // مسار ملف البيانات الخارجي للشركات والمنتجات
+      storeName: "Puff Zone",                       // اسم المتجر
+      storeSubtitle: "متجر الـ Vapes الجاهزة",       // الوصف المختصر بجانب الشعار
+      logoUrl: "images/logo.jpg",                   // مسار صورة الشعار
+      whatsappNumber: "963947884216",               // رقم الواتساب بصيغة دولية بدون + أو فراغات
+      whatsappDisplay: "+963 947 884 216",          // شكل عرض الرقم
+      instagramUsername: "puffzone05",              // اسم حساب إنستغرام لفتح التطبيق مباشرة
+      instagramUrl: "https://www.instagram.com/puffzone05/", // رابط صفحة الإنستغرام النظيف
+      currencySymbol: "$",                          // رمز العملة
+      productsDataUrl: "products.json",             // مسار ملف البيانات الخارجي للشركات والمنتجات
     };
 
     /*************************************************************************
      * 2) بيانات الشركات والمنتجات (تُجلب تلقائياً من ملف خارجي products.json عبر fetch)
-     *    البنية المتوقعة داخل ملف products.json هي مصفوفة شركات، تحتوي كل شركة على:
-     *    { brandId, brandName, brandTagline, products: [{ id, name, price, image, inStock, specs, notes }] }
      *************************************************************************/
     let brandsData = [];
 
-    // بيانات تجريبية بديلة تُستخدم تلقائياً فقط في بيئة المعاينة (blob:/file:) حيث لا يدعم المتصفح جلب المسارات النسبية عبر fetch
+    // بيانات تجريبية بديلة تُستخدم تلقائياً فقط في بيئة المعاينة (blob:/file:)
     const previewFallbackBrandsData = [
       {
         brandId: "brand-elfbar",
@@ -629,138 +1109,34 @@
     ];
 
     /*************************************************************************
-     * 3) المتغيرات الأساسية والدوال المساعدة
+     * 3) المتغيرات الأساسية وحالة البحث والفلترة والمفضلة وزر الرجوع
      *************************************************************************/
     const CART_STORAGE_KEY = "vape_store_cart_v1";
+    const WISHLIST_STORAGE_KEY = "vape_store_wishlist_v1";
     const AGE_STORAGE_KEY = "vape_store_age_verified_v1";
 
-    // خريطة سريعة للوصول لأي منتج عبر معرّفه (id) يتم بناؤها بعد جلب products.json
+    // خريطة سريعة للوصول لأي منتج عبر معرّفه (id)
     const productsMap = new Map();
-
-    // بناء خريطة المنتجات من البيانات المجلوبة
-    function buildProductsMap() {
-      productsMap.clear();
-      brandsData.forEach((brand) => {
-        if (!brand || !Array.isArray(brand.products)) return;
-        brand.products.forEach((product) => {
-          productsMap.set(product.id, {
-            ...product,
-            brandId: brand.brandId,
-            brandName: brand.brandName,
-          });
-        });
-      });
-    }
-
-    // تطبيق بيانات الشركات والمنتجات وتحديث واجهة المتجر بالكامل
-    function applyLoadedBrands(parsedBrands) {
-      brandsData = parsedBrands;
-      buildProductsMap();
-      loadCartFromStorage();
-      renderBrandBar();
-      renderProducts();
-      updateCartUI();
-      setupIntersectionObserver();
-    }
-
-    // تحميل البيانات التجريبية يدوياً عند الحاجة
-    function loadPreviewFallbackData() {
-      applyLoadedBrands(previewFallbackBrandsData);
-      showToast("تم تحميل بيانات المعاينة التجريبية");
-    }
-
-    // جلب بيانات الشركات والمنتجات من ملف products.json الخارجي عبر fetch()
-    async function loadProductsData() {
-      const mainContainer = document.getElementById("brands-catalog");
-
-      // عرض حالة تحميل أنيقة أثناء جلب البيانات
-      if (mainContainer) {
-        mainContainer.innerHTML = `
-          <div class="py-16 flex flex-col items-center justify-center gap-4 text-center">
-            <div class="w-10 h-10 rounded-full border-4 border-purple-500/30 border-t-cyan-400 animate-spin"></div>
-            <p class="text-sm font-bold text-slate-300">جاري تحميل قائمة الـ Vapes...</p>
-          </div>
-        `;
-      }
-
-      const rawUrl = (storeConfig.productsDataUrl || "").trim();
-      const isAbsoluteHttpUrl = /^https?:\/\//i.test(rawUrl);
-      const isHttpOrigin =
-        window.location.protocol === "http:" || window.location.protocol === "https:";
-
-      // في بيئة المعاينة (blob:/file:/about:) لا يمكن لـ fetch تحليل المسارات النسبية مثل products.json
-      if (!rawUrl || (!isAbsoluteHttpUrl && !isHttpOrigin)) {
-        applyLoadedBrands(previewFallbackBrandsData);
-        return;
-      }
-
-      try {
-        const resolvedUrl = isAbsoluteHttpUrl
-          ? new URL(rawUrl)
-          : new URL(rawUrl, window.location.href);
-
-        // إضافة متغير زمني لضمان جلب أحدث تحديث من البوت مباشرة بدون كاش قديم
-        resolvedUrl.searchParams.set("v", Date.now().toString());
-
-        const response = await fetch(resolvedUrl.href, { cache: "no-store" });
-        if (!response.ok) {
-          throw new Error(`HTTP Error: ${response.status}`);
-        }
-
-        const rawData = await response.json();
-        // دعم مصفوفة مباشرة أو كائن يحتوي على خاصية brands
-        const parsedBrands = Array.isArray(rawData)
-          ? rawData
-          : Array.isArray(rawData?.brands)
-            ? rawData.brands
-            : null;
-
-        if (!parsedBrands) {
-          throw new Error("Invalid products.json format");
-        }
-
-        applyLoadedBrands(parsedBrands);
-      } catch (error) {
-        console.error("فشل تحميل ملف products.json:", error);
-        brandsData = [];
-        productsMap.clear();
-        updateCartUI();
-
-        if (mainContainer) {
-          mainContainer.innerHTML = `
-            <div class="max-w-lg mx-auto my-8 p-7 rounded-3xl glass-card border border-rose-500/30 text-center space-y-4">
-              <p class="text-base font-extrabold text-rose-300">تعذر تحميل المنتجات من الملف الخارجي</p>
-              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                تأكد من وجود ملف <span class="text-cyan-300 font-bold dir-ltr">${escapeHtml(storeConfig.productsDataUrl)}</span> في نفس مجلد الموقع وتشغيل المتجر عبر خادم محلي أو استضافة.
-              </p>
-              <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onclick="loadProductsData()"
-                  class="px-5 py-2.5 rounded-xl text-sm font-extrabold text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 transition-all active:scale-95 cursor-pointer"
-                >
-                  إعادة المحاولة
-                </button>
-                <button
-                  type="button"
-                  onclick="loadPreviewFallbackData()"
-                  class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-200 bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-all active:scale-95 cursor-pointer"
-                >
-                  عرض البيانات التجريبية
-                </button>
-              </div>
-            </div>
-          `;
-        }
-      }
-    }
 
     // كائن السلة: { [productId]: quantity }
     let cart = {};
+    // قائمة المفضلة: Set لمعرّفات المنتجات المحفوظة
+    let wishlist = new Set();
+
+    // حالة البحث والفلترة والترتيب
+    const filterState = {
+      query: "",
+      inStockOnly: false,
+      sortBy: "default",
+    };
+
     let toastTimer = null;
     let currentOpenProductId = null;
+    let brandObserver = null;
+    // عداد لضبط سجل التصفح عند إغلاق النوافذ من الواجهة مقابل زر الرجوع في الهاتف
+    let pendingHistoryBacks = 0;
 
-    // دوال قراءة وكتابة آمنة للـ localStorage و sessionStorage لتجنب أي أخطاء في التصفح الخفي
+    // دوال قراءة وكتابة آمنة للـ localStorage و sessionStorage
     function safeStorageGet(storage, key) {
       try {
         return storage.getItem(key);
@@ -794,6 +1170,14 @@
         .replace(/'/g, "&#39;");
     }
 
+    // حماية النصوص الممررة داخل معالجات JavaScript المضمنة
+    function escapeJsStr(str) {
+      return String(str || "")
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/"/g, "&quot;");
+    }
+
     // عرض إشعار لطيف أعلى الشاشة
     function showToast(message) {
       const container = document.getElementById("toastContainer");
@@ -812,7 +1196,248 @@
     }
 
     /*************************************************************************
-     * 4) الصورة البديلة التلقائية بتصميم نيون (SVG Image Fallback)
+     * 3.5) فتح صفحة إنستغرام داخل التطبيق مباشرة على الموبايل (Android & iOS)
+     *************************************************************************/
+    window.openInstagramApp = function (event) {
+      const username = (storeConfig.instagramUsername || "").trim();
+      const webUrl =
+        (storeConfig.instagramUrl || "").trim() ||
+        (username ? `https://www.instagram.com/${username}/` : "");
+
+      if (!username) return true;
+
+      const ua = navigator.userAgent || "";
+      const isAndroid = /Android/i.test(ua);
+      const isIOS = /iPhone|iPad|iPod/i.test(ua);
+
+      // على أجهزة الكمبيوتر يفتح الرابط النظيف في تبويب جديد بشكل طبيعي
+      if (!isAndroid && !isIOS) {
+        return true;
+      }
+
+      if (event) event.preventDefault();
+
+      // على أندرويد: استخدام رابط Intent الرسمي لفتح تطبيق إنستغرام مباشرة مع fallback للمتصفح
+      if (isAndroid) {
+        const encodedFallback = encodeURIComponent(webUrl);
+        window.location.href = `intent://instagram.com/_u/${encodeURIComponent(
+          username
+        )}/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=${encodedFallback};end`;
+        return false;
+      }
+
+      // على آيفون (iOS): محاولة فتح التطبيق عبر مخطط instagram:// والرجوع للويب إذا لم يكن مثبتاً
+      if (isIOS) {
+        const appUrl = `instagram://user?username=${encodeURIComponent(username)}`;
+        let appOpened = false;
+
+        const onVisibilityChange = () => {
+          if (document.hidden) {
+            appOpened = true;
+          }
+        };
+
+        document.addEventListener("visibilitychange", onVisibilityChange, { once: true });
+        window.location.href = appUrl;
+
+        setTimeout(() => {
+          document.removeEventListener("visibilitychange", onVisibilityChange);
+          if (!appOpened && !document.hidden) {
+            window.location.href = webUrl;
+          }
+        }, 1200);
+
+        return false;
+      }
+
+      return true;
+    };
+
+    /*************************************************************************
+     * 3.6) إدارة زر الرجوع في الموبايل (Mobile Back Button History Support)
+     *************************************************************************/
+    function pushModalHistory(modalName) {
+      try {
+        window.history.pushState({ puffModal: modalName }, "");
+      } catch (err) {
+        // تجاهل الخطأ في البيئات المقيدة
+      }
+    }
+
+    function popModalHistoryIfTop(modalName) {
+      try {
+        if (window.history.state && window.history.state.puffModal === modalName) {
+          pendingHistoryBacks += 1;
+          window.history.back();
+        }
+      } catch (err) {
+        // تجاهل الخطأ
+      }
+    }
+
+    function isModalVisible(id) {
+      const el = document.getElementById(id);
+      return el && !el.classList.contains("hidden");
+    }
+
+    function isCartDrawerOpen() {
+      const drawer = document.getElementById("cartDrawer");
+      return drawer && !drawer.classList.contains("-translate-x-full");
+    }
+
+    // تحديث حالة قفل تمرير الصفحة بناءً على النوافذ المفتوحة حالياً
+    function syncBodyScrollLock() {
+      const hasOpenLayer =
+        isCartDrawerOpen() ||
+        isModalVisible("productDetailModal") ||
+        isModalVisible("aboutModal") ||
+        isModalVisible("wishlistModal") ||
+        isModalVisible("ageGateModal");
+
+      if (hasOpenLayer) {
+        document.body.classList.add("overflow-hidden");
+      } else {
+        document.body.classList.remove("overflow-hidden");
+      }
+    }
+
+    // عند الضغط على زر الرجوع في الموبايل أو المتصفح يتم إغلاق أعلى نافذة مفتوحة فقط
+    window.addEventListener("popstate", () => {
+      if (pendingHistoryBacks > 0) {
+        pendingHistoryBacks -= 1;
+        return;
+      }
+
+      if (isCartDrawerOpen()) {
+        closeCartDrawer(true);
+      } else if (isModalVisible("aboutModal")) {
+        closeAboutModal(true);
+      } else if (isModalVisible("productDetailModal")) {
+        closeProductDetail(true);
+      } else if (isModalVisible("wishlistModal")) {
+        closeWishlistModal(true);
+      }
+    });
+
+    /*************************************************************************
+     * 4) تحميل البيانات وبناء خريطة المنتجات
+     *************************************************************************/
+    function buildProductsMap() {
+      productsMap.clear();
+      brandsData.forEach((brand) => {
+        if (!brand || !Array.isArray(brand.products)) return;
+        brand.products.forEach((product) => {
+          productsMap.set(product.id, {
+            ...product,
+            brandId: brand.brandId,
+            brandName: brand.brandName,
+          });
+        });
+      });
+    }
+
+    function applyLoadedBrands(parsedBrands) {
+      brandsData = parsedBrands;
+      buildProductsMap();
+      loadCartFromStorage();
+      loadWishlistFromStorage();
+      renderNavBrandMenus();
+      renderBrandBar();
+      renderProducts();
+      updateCartUI();
+      updateWishlistUI();
+      setupIntersectionObserver();
+    }
+
+    function loadPreviewFallbackData() {
+      applyLoadedBrands(previewFallbackBrandsData);
+      showToast("تم تحميل بيانات المعاينة التجريبية");
+    }
+
+    async function loadProductsData() {
+      const mainContainer = document.getElementById("brands-catalog");
+
+      if (mainContainer) {
+        mainContainer.innerHTML = `
+          <div class="py-16 flex flex-col items-center justify-center gap-4 text-center">
+            <div class="w-10 h-10 rounded-full border-4 border-purple-500/30 border-t-cyan-400 animate-spin"></div>
+            <p class="text-sm font-bold text-slate-300">جاري تحميل قائمة الـ Vapes...</p>
+          </div>
+        `;
+      }
+
+      const rawUrl = (storeConfig.productsDataUrl || "").trim();
+      const isAbsoluteHttpUrl = /^https?:\/\//i.test(rawUrl);
+      const isHttpOrigin =
+        window.location.protocol === "http:" || window.location.protocol === "https:";
+
+      if (!rawUrl || (!isAbsoluteHttpUrl && !isHttpOrigin)) {
+        applyLoadedBrands(previewFallbackBrandsData);
+        return;
+      }
+
+      try {
+        const resolvedUrl = isAbsoluteHttpUrl
+          ? new URL(rawUrl)
+          : new URL(rawUrl, window.location.href);
+
+        resolvedUrl.searchParams.set("v", Date.now().toString());
+
+        const response = await fetch(resolvedUrl.href, { cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(`HTTP Error: ${response.status}`);
+        }
+
+        const rawData = await response.json();
+        const parsedBrands = Array.isArray(rawData)
+          ? rawData
+          : Array.isArray(rawData?.brands)
+            ? rawData.brands
+            : null;
+
+        if (!parsedBrands) {
+          throw new Error("Invalid products.json format");
+        }
+
+        applyLoadedBrands(parsedBrands);
+      } catch (error) {
+        console.error("فشل تحميل ملف products.json:", error);
+        brandsData = [];
+        productsMap.clear();
+        updateCartUI();
+        updateWishlistUI();
+
+        if (mainContainer) {
+          mainContainer.innerHTML = `
+            <div class="max-w-lg mx-auto my-8 p-7 rounded-3xl glass-card border border-rose-500/30 text-center space-y-4">
+              <p class="text-base font-extrabold text-rose-300">تعذر تحميل المنتجات من الملف الخارجي</p>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                تأكد من وجود ملف <span class="text-cyan-300 font-bold dir-ltr">${escapeHtml(storeConfig.productsDataUrl)}</span> في نفس مجلد الموقع وتشغيل المتجر عبر خادم محلي أو استضافة.
+              </p>
+              <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                <button
+                  type="button"
+                  onclick="loadProductsData()"
+                  class="px-5 py-2.5 rounded-xl text-sm font-extrabold text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 transition-all active:scale-95 cursor-pointer"
+                >
+                  إعادة المحاولة
+                </button>
+                <button
+                  type="button"
+                  onclick="loadPreviewFallbackData()"
+                  class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-200 bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 transition-all active:scale-95 cursor-pointer"
+                >
+                  عرض البيانات التجريبية
+                </button>
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    /*************************************************************************
+     * 5) الصورة البديلة التلقائية بتصميم نيون (SVG Image Fallback)
      *************************************************************************/
     function createNeonVapeFallbackSVG(brandName) {
       const safeBrand = escapeHtml(brandName || "VAPE");
@@ -827,16 +1452,11 @@
                 <stop offset="1" stop-color="#06B6D4" />
               </linearGradient>
             </defs>
-            <!-- المبسم العلوي -->
             <rect x="30" y="8" width="20" height="16" rx="6" fill="url(#vapeBodyGrad)" fill-opacity="0.28" stroke="url(#vapeBodyGrad)" stroke-width="2.5"/>
-            <!-- جسم السحبة -->
             <rect x="19" y="24" width="42" height="76" rx="14" fill="#0E0E18" stroke="url(#vapeBodyGrad)" stroke-width="2.8"/>
-            <!-- خط إضاءة جانبي نيون -->
             <line x1="29" y1="36" x2="29" y2="86" stroke="#06B6D4" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.7"/>
-            <!-- شاشة رقمية صغيرة -->
             <rect x="37" y="42" width="14" height="24" rx="4" fill="#8B5CF6" fill-opacity="0.2" stroke="#8B5CF6" stroke-width="1.6"/>
             <circle cx="44" cy="54" r="3" fill="#06B6D4"/>
-            <!-- منفذ شحن سفلي -->
             <rect x="34" y="88" width="12" height="3.5" rx="1.75" fill="#94A3B8" fill-opacity="0.6"/>
           </svg>
           <span class="relative z-10 mt-2 text-[11px] font-extrabold tracking-widest uppercase bg-gradient-to-r from-purple-300 to-cyan-300 bg-clip-text text-transparent">
@@ -846,7 +1466,6 @@
       `;
     }
 
-    // معالج onerror التلقائي للصور
     window.handleProductImageError = function (imgEl, brandName) {
       if (!imgEl || !imgEl.parentElement) return;
       const wrapper = document.createElement("div");
@@ -856,15 +1475,15 @@
     };
 
     /*************************************************************************
-     * 5) تهيئة هوية المتجر (الشعار، الاسم، وروابط التذييل)
+     * 6) تهيئة هوية المتجر (الشعار الخاص بك + الاسم + روابط إنستغرام)
      *************************************************************************/
     function initStoreIdentity() {
-      document.title = `${storeConfig.storeName} | متجر الـ Vapes الجاهزة`;
+      document.title = `${storeConfig.storeName} | ${storeConfig.storeSubtitle}`;
 
       const navLogoContainer = document.getElementById("navLogoContainer");
-      const fallbackTextHTML = `
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#0A0A0F] flex items-center justify-center shrink-0 drop-shadow-[0_0_12px_rgba(139,92,246,0.55)]">
-          <svg class="w-11 h-11 sm:w-12 sm:h-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      const fallbackSvgIcon = `
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#0A0A0F] flex items-center justify-center shrink-0 drop-shadow-[0_0_12px_rgba(139,92,246,0.55)]">
+          <svg class="w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
               <linearGradient id="puffLogoGrad" x1="12" y1="78" x2="88" y2="20" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#9333EA" />
@@ -879,55 +1498,264 @@
             <path d="M47 64C54 57 62 63 69 59" stroke="url(#puffLogoGrad)" stroke-width="3.4" stroke-linecap="round" />
           </svg>
         </div>
-        <div class="flex flex-col leading-tight">
-          <span class="text-base sm:text-xl font-black tracking-wide bg-gradient-to-l from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+      `;
+
+      const brandTextHTML = `
+        <div class="flex flex-col leading-tight min-w-0">
+          <span class="text-sm sm:text-lg font-black tracking-wide bg-gradient-to-l from-purple-400 to-cyan-400 bg-clip-text text-transparent truncate">
             ${escapeHtml(storeConfig.storeName)}
           </span>
-          <span class="text-[10px] sm:text-xs font-semibold tracking-wider text-slate-400">DISPOSABLE VAPES</span>
+          <span class="text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate hidden xs:block sm:block">
+            ${escapeHtml(storeConfig.storeSubtitle)}
+          </span>
         </div>
       `;
 
       if (storeConfig.logoUrl && storeConfig.logoUrl.trim() !== "") {
+        navLogoContainer.innerHTML = "";
+
+        const imgWrapper = document.createElement("div");
+        imgWrapper.className = "shrink-0 flex items-center justify-center";
+
         const img = document.createElement("img");
         img.src = storeConfig.logoUrl.trim();
         img.alt = storeConfig.storeName;
-        img.className = "h-11 sm:h-12 w-auto max-w-[175px] object-contain rounded-lg mix-blend-lighten";
+        img.className = "h-10 sm:h-11 w-auto max-w-[115px] object-contain rounded-lg mix-blend-lighten";
         img.onerror = function () {
-          navLogoContainer.innerHTML = fallbackTextHTML;
+          imgWrapper.innerHTML = fallbackSvgIcon;
         };
-        navLogoContainer.innerHTML = "";
-        navLogoContainer.appendChild(img);
+
+        imgWrapper.appendChild(img);
+        navLogoContainer.appendChild(imgWrapper);
+
+        const textWrap = document.createElement("div");
+        textWrap.innerHTML = brandTextHTML;
+        navLogoContainer.appendChild(textWrap.firstElementChild);
       } else {
-        navLogoContainer.innerHTML = fallbackTextHTML;
+        navLogoContainer.innerHTML = `${fallbackSvgIcon}${brandTextHTML}`;
       }
 
-      // تحديث التذييل
+      // تحديث اسم المتجر وروابط إنستغرام النظيفة في كل المواضع
       const footerStoreName = document.getElementById("footerStoreName");
-      const footerWhatsappLink = document.getElementById("footerWhatsappLink");
-      const footerWhatsappText = document.getElementById("footerWhatsappText");
-      const footerInstagramLink = document.getElementById("footerInstagramLink");
-
       if (footerStoreName) footerStoreName.textContent = storeConfig.storeName;
-      if (footerWhatsappLink) footerWhatsappLink.href = `https://wa.me/${storeConfig.whatsappNumber}`;
-      if (footerWhatsappText) footerWhatsappText.textContent = storeConfig.whatsappDisplay;
 
-      if (footerInstagramLink) {
-        const igUrl = (storeConfig.instagramUrl || "").trim();
-        if (igUrl && !igUrl.startsWith("[")) {
-          footerInstagramLink.href = igUrl;
-        } else {
-          footerInstagramLink.href = "#";
-          footerInstagramLink.removeAttribute("target");
-          footerInstagramLink.addEventListener("click", (e) => {
-            e.preventDefault();
-            showToast("يرجى تعيين رابط صفحة الإنستغرام داخل storeConfig");
-          });
+      const igUrl = (storeConfig.instagramUrl || "").trim();
+      ["footerInstagramLink", "navInstagramLink", "mobileInstagramLink", "aboutInstagramLink"].forEach((id) => {
+        const link = document.getElementById(id);
+        if (link && igUrl) {
+          link.href = igUrl;
         }
-      }
+      });
     }
 
     /*************************************************************************
-     * 6) نافذة التحقق من العمر (+18) مع الحفظ في sessionStorage
+     * 6.5) التنقل في الشريط العلوي والقوائم المنسدلة ونافذة "من نحن"
+     *************************************************************************/
+    window.closeAllNavDropdowns = function () {
+      document.querySelectorAll(".nav-dropdown-menu").forEach((menu) => {
+        menu.classList.add("hidden");
+      });
+      ["brandsDropdownArrow", "aboutDropdownArrow"].forEach((arrowId) => {
+        const arrow = document.getElementById(arrowId);
+        if (arrow) arrow.classList.remove("rotate-180");
+      });
+    };
+
+    window.toggleNavDropdown = function (menuId, arrowId, event) {
+      if (event) event.stopPropagation();
+      const targetMenu = document.getElementById(menuId);
+      const targetArrow = document.getElementById(arrowId);
+      if (!targetMenu) return;
+
+      const isCurrentlyHidden = targetMenu.classList.contains("hidden");
+      closeAllNavDropdowns();
+
+      if (isCurrentlyHidden) {
+        targetMenu.classList.remove("hidden");
+        if (targetArrow) targetArrow.classList.add("rotate-180");
+      }
+    };
+
+    window.closeMobileMenu = function () {
+      const menu = document.getElementById("mobileNavMenu");
+      const openIcon = document.getElementById("mobileMenuIconOpen");
+      const closeIcon = document.getElementById("mobileMenuIconClose");
+      const btn = document.getElementById("mobileMenuToggleBtn");
+      if (!menu) return;
+
+      menu.classList.add("hidden");
+      if (openIcon) openIcon.classList.remove("hidden");
+      if (closeIcon) closeIcon.classList.add("hidden");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    };
+
+    window.toggleMobileMenu = function () {
+      const menu = document.getElementById("mobileNavMenu");
+      const openIcon = document.getElementById("mobileMenuIconOpen");
+      const closeIcon = document.getElementById("mobileMenuIconClose");
+      const btn = document.getElementById("mobileMenuToggleBtn");
+      if (!menu) return;
+
+      const willOpen = menu.classList.contains("hidden");
+      menu.classList.toggle("hidden", !willOpen);
+      if (openIcon) openIcon.classList.toggle("hidden", willOpen);
+      if (closeIcon) closeIcon.classList.toggle("hidden", !willOpen);
+      if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+    };
+
+    window.toggleMobileAccordion = function (contentId, arrowId) {
+      const content = document.getElementById(contentId);
+      const arrow = document.getElementById(arrowId);
+      if (!content) return;
+      content.classList.toggle("hidden");
+      if (arrow) arrow.classList.toggle("rotate-180");
+    };
+
+    // تعبئة قائمة "تسوق حسب الماركة" في الكمبيوتر والموبايل
+    function renderNavBrandMenus() {
+      const desktopList = document.getElementById("desktopBrandsDropdownList");
+      const mobileList = document.getElementById("mobileBrandsList");
+
+      if (!brandsData.length) {
+        if (desktopList) {
+          desktopList.innerHTML = `<p class="px-3 py-2 text-xs text-slate-400">لا توجد ماركات حالياً</p>`;
+        }
+        if (mobileList) {
+          mobileList.innerHTML = `<p class="text-xs text-slate-400">لا توجد ماركات حالياً</p>`;
+        }
+        return;
+      }
+
+      if (desktopList) {
+        desktopList.innerHTML = brandsData
+          .map((brand) => {
+            const safeBrandId = escapeJsStr(brand.brandId);
+            const count = (brand.products || []).length;
+            return `
+              <button
+                type="button"
+                onclick="selectBrandFromNav('${safeBrandId}')"
+                class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl hover:bg-white/[0.08] text-right transition-colors cursor-pointer"
+              >
+                <span class="text-xs font-extrabold text-white">${escapeHtml(brand.brandName)}</span>
+                <span class="text-[11px] font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded-full">
+                  ${count}
+                </span>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      if (mobileList) {
+        mobileList.innerHTML = brandsData
+          .map((brand) => {
+            const safeBrandId = escapeJsStr(brand.brandId);
+            return `
+              <button
+                type="button"
+                onclick="selectBrandFromNav('${safeBrandId}'); closeMobileMenu();"
+                class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-purple-500/25 border border-white/10 text-xs font-extrabold text-white transition-colors cursor-pointer"
+              >
+                ${escapeHtml(brand.brandName)}
+              </button>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    function closeOpenModalsForNavigation() {
+      if (isModalVisible("productDetailModal")) closeProductDetail();
+      if (isModalVisible("wishlistModal")) closeWishlistModal();
+      if (isModalVisible("aboutModal")) closeAboutModal();
+      if (isCartDrawerOpen()) closeCartDrawer();
+      closeAllNavDropdowns();
+    }
+
+    window.navigateToHome = function (event) {
+      if (event) event.preventDefault();
+      closeOpenModalsForNavigation();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.navigateToAllProducts = function (event) {
+      if (event) event.preventDefault();
+      closeOpenModalsForNavigation();
+      if (filterState.query || filterState.inStockOnly || filterState.sortBy !== "default") {
+        resetAllFilters();
+      }
+      const catalog = document.getElementById("searchFilterSection") || document.getElementById("brands-catalog");
+      if (catalog) {
+        catalog.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    };
+
+    window.selectBrandFromNav = function (brandId) {
+      closeOpenModalsForNavigation();
+      // إعادة ضبط البحث إذا كانت الشركة مخفية بسبب بحث سابق
+      if (filterState.query || filterState.inStockOnly) {
+        resetAllFilters();
+      }
+      setTimeout(() => {
+        scrollToBrandSection(brandId);
+      }, 60);
+    };
+
+    window.focusSearchBar = function () {
+      closeOpenModalsForNavigation();
+      closeMobileMenu();
+      const searchSection = document.getElementById("searchFilterSection");
+      const searchBox = document.getElementById("searchFilterBox");
+      const searchInput = document.getElementById("productSearchInput");
+
+      if (searchSection) {
+        searchSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (searchBox) {
+        searchBox.classList.remove("search-focus-pulse");
+        void searchBox.offsetWidth;
+        searchBox.classList.add("search-focus-pulse");
+      }
+      if (searchInput) {
+        setTimeout(() => {
+          searchInput.focus({ preventScroll: true });
+        }, 320);
+      }
+    };
+
+    window.openAboutModal = function () {
+      closeAllNavDropdowns();
+      const modal = document.getElementById("aboutModal");
+      if (!modal || !modal.classList.contains("hidden")) return;
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      requestAnimationFrame(() => {
+        modal.classList.remove("opacity-0");
+      });
+      pushModalHistory("about");
+      syncBodyScrollLock();
+    };
+
+    window.closeAboutModal = function (fromPopstate = false) {
+      const modal = document.getElementById("aboutModal");
+      if (!modal || modal.classList.contains("hidden")) return;
+
+      modal.classList.add("opacity-0");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        syncBodyScrollLock();
+      }, 250);
+
+      if (!fromPopstate) {
+        popModalHistoryIfTop("about");
+      }
+    };
+
+    /*************************************************************************
+     * 7) نافذة التحقق من العمر (+18) مع الحفظ في sessionStorage
      *************************************************************************/
     function initAgeGate() {
       const modal = document.getElementById("ageGateModal");
@@ -941,13 +1769,13 @@
 
       modal.classList.remove("hidden");
       modal.classList.add("flex");
-      document.body.classList.add("overflow-hidden");
+      syncBodyScrollLock();
 
       confirmBtn.addEventListener("click", () => {
         safeStorageSet(sessionStorage, AGE_STORAGE_KEY, "true");
         modal.classList.add("hidden");
         modal.classList.remove("flex");
-        document.body.classList.remove("overflow-hidden");
+        syncBodyScrollLock();
       });
 
       denyBtn.addEventListener("click", () => {
@@ -957,19 +1785,150 @@
     }
 
     /*************************************************************************
-     * 7) توليد شريط الشركات وقائمة المنتجات + التمييز التلقائي أثناء التمرير
+     * 8) البحث والفلترة والترتيب + شريط الشركات + توليد البطاقات
      *************************************************************************/
+    function getFilteredBrandsData() {
+      const query = filterState.query.trim().toLowerCase();
+
+      return brandsData
+        .map((brand) => {
+          const brandNameLower = (brand.brandName || "").toLowerCase();
+          const brandTaglineLower = (brand.brandTagline || "").toLowerCase();
+
+          let filteredProducts = (brand.products || []).filter((product) => {
+            if (filterState.inStockOnly && !product.inStock) {
+              return false;
+            }
+
+            if (query) {
+              const nameMatch = (product.name || "").toLowerCase().includes(query);
+              const notesMatch = (product.notes || "").toLowerCase().includes(query);
+              const brandMatch =
+                brandNameLower.includes(query) || brandTaglineLower.includes(query);
+              const specsMatch =
+                Array.isArray(product.specs) &&
+                product.specs.some(
+                  (s) =>
+                    (s.label || "").toLowerCase().includes(query) ||
+                    (s.value || "").toLowerCase().includes(query)
+                );
+
+              if (!nameMatch && !notesMatch && !brandMatch && !specsMatch) {
+                return false;
+              }
+            }
+
+            return true;
+          });
+
+          if (filterState.sortBy === "price-asc") {
+            filteredProducts = [...filteredProducts].sort(
+              (a, b) => (Number(a.price) || 0) - (Number(b.price) || 0)
+            );
+          } else if (filterState.sortBy === "price-desc") {
+            filteredProducts = [...filteredProducts].sort(
+              (a, b) => (Number(b.price) || 0) - (Number(a.price) || 0)
+            );
+          }
+
+          return {
+            ...brand,
+            products: filteredProducts,
+          };
+        })
+        .filter((brand) => {
+          // عند وجود بحث أو فلترة نُخفي الشركات التي لا تحتوي نتائج مطابقة
+          if (query || filterState.inStockOnly) {
+            return brand.products.length > 0;
+          }
+          return true;
+        });
+    }
+
+    window.toggleInStockFilter = function () {
+      filterState.inStockOnly = !filterState.inStockOnly;
+      updateFilterControlsUI();
+      renderBrandBar();
+      renderProducts();
+      setupIntersectionObserver();
+    };
+
+    window.clearSearchInput = function () {
+      const input = document.getElementById("productSearchInput");
+      filterState.query = "";
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+      updateFilterControlsUI();
+      renderBrandBar();
+      renderProducts();
+      setupIntersectionObserver();
+    };
+
+    window.resetAllFilters = function () {
+      filterState.query = "";
+      filterState.inStockOnly = false;
+      filterState.sortBy = "default";
+
+      const input = document.getElementById("productSearchInput");
+      const sortSelect = document.getElementById("sortProductsSelect");
+      if (input) input.value = "";
+      if (sortSelect) sortSelect.value = "default";
+
+      updateFilterControlsUI();
+      renderBrandBar();
+      renderProducts();
+      setupIntersectionObserver();
+    };
+
+    function updateFilterControlsUI() {
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const inStockBtn = document.getElementById("inStockFilterBtn");
+      const inStockDot = document.getElementById("inStockFilterDot");
+
+      if (clearBtn) {
+        if (filterState.query.trim().length > 0) {
+          clearBtn.classList.remove("hidden");
+          clearBtn.classList.add("flex");
+        } else {
+          clearBtn.classList.add("hidden");
+          clearBtn.classList.remove("flex");
+        }
+      }
+
+      if (inStockBtn && inStockDot) {
+        inStockBtn.setAttribute("aria-pressed", filterState.inStockOnly ? "true" : "false");
+        if (filterState.inStockOnly) {
+          inStockBtn.className =
+            "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold border bg-emerald-500/20 border-emerald-400/50 text-emerald-200 shadow-md transition-all active:scale-95 cursor-pointer";
+          inStockDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] transition-colors";
+        } else {
+          inStockBtn.className =
+            "flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl text-xs sm:text-sm font-extrabold border bg-white/[0.04] border-white/10 text-slate-300 hover:bg-white/[0.08] hover:text-white transition-all active:scale-95 cursor-pointer";
+          inStockDot.className = "w-2.5 h-2.5 rounded-full bg-slate-500 transition-colors";
+        }
+      }
+    }
+
     function renderBrandBar() {
       const container = document.getElementById("brandTabsContainer");
       if (!container) return;
 
-      container.innerHTML = brandsData
+      const visibleBrands = getFilteredBrandsData();
+
+      if (!visibleBrands.length) {
+        container.innerHTML = `<span class="text-xs font-bold text-slate-400 py-1">لا توجد شركات مطابقة للبحث الحالي</span>`;
+        return;
+      }
+
+      container.innerHTML = visibleBrands
         .map(
           (brand, index) => `
           <button
             type="button"
             data-brand-target="${escapeHtml(brand.brandId)}"
-            onclick="scrollToBrandSection('${escapeHtml(brand.brandId)}')"
+            onclick="scrollToBrandSection('${escapeJsStr(brand.brandId)}')"
             class="brand-tab shrink-0 px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold tracking-wide transition-all duration-200 cursor-pointer border ${
               index === 0
                 ? "bg-gradient-to-r from-purple-600 to-cyan-500 text-white border-transparent shadow-neon-mix"
@@ -1007,10 +1966,15 @@
     }
 
     function setupIntersectionObserver() {
+      if (brandObserver) {
+        brandObserver.disconnect();
+        brandObserver = null;
+      }
+
       const sections = document.querySelectorAll(".brand-section");
       if (!sections.length || typeof IntersectionObserver === "undefined") return;
 
-      const observer = new IntersectionObserver(
+      brandObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
@@ -1025,10 +1989,34 @@
         }
       );
 
-      sections.forEach((sec) => observer.observe(sec));
+      sections.forEach((sec) => brandObserver.observe(sec));
     }
 
-    // توليد زر الإضافة أو أزرار الكمية (+ / -) لبطاقة المنتج وصفحة التفاصيل
+    // توليد زر القلب (المفضلة) لبطاقات المنتجات وصفحة التفاصيل
+    function getWishlistHeartBtnHTML(productId, extraClasses = "") {
+      const isFav = wishlist.has(productId);
+      const safeJsId = escapeJsStr(productId);
+      return `
+        <button
+          type="button"
+          data-wishlist-btn="${escapeHtml(productId)}"
+          onclick="toggleWishlist('${safeJsId}', event)"
+          aria-label="${isFav ? "إزالة من المفضلة" : "إضافة للمفضلة"}"
+          title="${isFav ? "إزالة من المفضلة" : "إضافة للمفضلة"}"
+          class="w-9 h-9 rounded-xl backdrop-blur-md border flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer ${
+            isFav
+              ? "bg-rose-500/25 border-rose-400/60 text-rose-400 shadow-[0_0_15px_rgba(244,63,94,0.35)]"
+              : "bg-[#0A0A0F]/75 border-white/15 text-slate-300 hover:border-rose-400/50 hover:text-rose-300"
+          } ${extraClasses}"
+        >
+          <svg class="w-4 h-4" fill="${isFav ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+        </button>
+      `;
+    }
+
+    // توليد زر الإضافة أو أزرار الكمية (+ / -) لبطاقة المنتج وصفحة التفاصيل والمفضلة
     function getProductActionHTML(product) {
       if (!product.inStock) {
         return `
@@ -1043,13 +2031,13 @@
       }
 
       const qty = cart[product.id] || 0;
-      const safeId = escapeHtml(product.id);
+      const safeJsId = escapeJsStr(product.id);
 
       if (qty <= 0) {
         return `
           <button
             type="button"
-            onclick="incrementProduct('${safeId}')"
+            onclick="incrementProduct('${safeJsId}')"
             class="w-full py-3 px-4 rounded-xl text-sm font-extrabold text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 shadow-neon-mix transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
@@ -1064,7 +2052,7 @@
         <div class="flex items-center justify-between gap-2 p-1.5 rounded-xl bg-purple-500/15 border border-purple-400/40">
           <button
             type="button"
-            onclick="incrementProduct('${safeId}')"
+            onclick="incrementProduct('${safeJsId}')"
             aria-label="زيادة الكمية"
             class="w-10 h-10 rounded-lg bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 text-white font-black text-lg flex items-center justify-center transition-transform active:scale-90 cursor-pointer"
           >
@@ -1073,7 +2061,7 @@
           <span class="text-base font-black text-white min-w-[32px] text-center dir-ltr">${qty}</span>
           <button
             type="button"
-            onclick="decrementProduct('${safeId}')"
+            onclick="decrementProduct('${safeJsId}')"
             aria-label="إنقاص الكمية"
             class="w-10 h-10 rounded-lg bg-white/10 hover:bg-rose-500/30 border border-white/10 text-white font-black text-lg flex items-center justify-center transition-all active:scale-90 cursor-pointer"
           >
@@ -1083,12 +2071,120 @@
       `;
     }
 
+    // قالب بناء بطاقة منتج واحدة (يُستخدم في المتجر الرئيسي وفي صفحة المفضلة)
+    function buildProductCardHTML(product, brandName, actionPrefix = "action") {
+      const outOfStock = !product.inStock;
+      const safeId = escapeHtml(product.id);
+      const safeJsId = escapeJsStr(product.id);
+      const safeName = escapeHtml(product.name);
+      const safeBrandName = escapeHtml(brandName);
+      const safeBrandJs = escapeJsStr(brandName);
+      const productNotes = (product.notes || "").trim();
+
+      return `
+        <article
+          id="${actionPrefix === "action" ? `card-${safeId}` : `wishlist-card-${safeId}`}"
+          class="group relative flex flex-col rounded-3xl glass-card overflow-hidden transition-all duration-300 ${
+            outOfStock
+              ? "opacity-60 grayscale-[35%]"
+              : "hover:border-purple-500/40 hover:-translate-y-1 hover:shadow-neon-mix"
+          }"
+        >
+          <!-- حاوية صورة المنتج القابلة للضغط لفتح صفحة التفاصيل -->
+          <div
+            onclick="openProductDetail('${safeJsId}')"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${safeJsId}');}"
+            class="relative aspect-[4/3] w-full bg-[#12121D] overflow-hidden border-b border-white/[0.06] cursor-pointer"
+            aria-label="عرض مواصفات ${safeName}"
+          >
+            ${
+              product.image && product.image.trim() !== ""
+                ? `<img
+                    src="${escapeHtml(product.image)}"
+                    alt="${safeName}"
+                    loading="lazy"
+                    onerror="handleProductImageError(this, '${safeBrandJs}')"
+                    class="w-full h-full object-cover transition-transform duration-500 ${
+                      outOfStock ? "" : "group-hover:scale-105"
+                    }"
+                  />`
+                : createNeonVapeFallbackSVG(brandName)
+            }
+
+            <!-- شارة اسم الشركة في زاوية الصورة -->
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-[#0A0A0F]/80 backdrop-blur-md border border-white/10 text-[11px] font-extrabold text-cyan-300">
+              ${safeBrandName}
+            </span>
+
+            <!-- زر إضافة/إزالة من المفضلة -->
+            <div class="absolute top-3 left-3 z-10">
+              ${getWishlistHeartBtnHTML(product.id)}
+            </div>
+
+            <!-- تلميح لفتح صفحة المواصفات -->
+            <span class="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0A0A0F]/80 backdrop-blur-md border border-white/15 text-[11px] font-bold text-slate-200 group-hover:border-cyan-400/50 group-hover:text-cyan-300 transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>المواصفات</span>
+            </span>
+
+            <!-- شارة "نفد من المخزون" عند ضبط inStock على false -->
+            ${
+              outOfStock
+                ? `
+                  <div class="absolute inset-0 bg-black/45 flex items-center justify-center p-4 pointer-events-none">
+                    <span class="px-4 py-2 rounded-xl bg-rose-600/90 backdrop-blur-md border border-rose-300/40 text-xs sm:text-sm font-black text-white shadow-lg">
+                      نفد من المخزون
+                    </span>
+                  </div>
+                `
+                : ""
+            }
+          </div>
+
+          <!-- تفاصيل المنتج والسعر وأزرار التحكم -->
+          <div class="flex-1 flex flex-col justify-between p-5 gap-4">
+            <div
+              onclick="openProductDetail('${safeJsId}')"
+              class="space-y-2 cursor-pointer"
+            >
+              <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-cyan-300 transition-colors leading-snug">
+                ${safeName}
+              </h3>
+              ${
+                productNotes
+                  ? `<p class="text-xs text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(productNotes)}</p>`
+                  : ""
+              }
+              <div class="flex items-center justify-between pt-1">
+                <span class="text-xs font-semibold text-slate-400">السعر</span>
+                <span class="text-xl font-black bg-gradient-to-l from-purple-400 to-cyan-400 bg-clip-text text-transparent dir-ltr">
+                  ${formatPrice(product.price)}
+                </span>
+              </div>
+            </div>
+
+            <!-- حاوية زر الإضافة / أزرار الكمية -->
+            <div id="${actionPrefix}-${safeId}">
+              ${getProductActionHTML(product)}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
     // توليد أقسام الشركات والبطاقات
     function renderProducts() {
       const mainContainer = document.getElementById("brands-catalog");
+      const filterStatusBar = document.getElementById("activeFilterStatus");
+      const filterCountEl = document.getElementById("filterResultsCount");
       if (!mainContainer) return;
 
       if (!brandsData.length) {
+        if (filterStatusBar) filterStatusBar.classList.add("hidden");
         mainContainer.innerHTML = `
           <div class="py-16 text-center space-y-3">
             <p class="text-base font-extrabold text-slate-300">لا توجد منتجات مضافة حالياً</p>
@@ -1098,106 +2194,58 @@
         return;
       }
 
-      mainContainer.innerHTML = brandsData
+      const filteredBrands = getFilteredBrandsData();
+      const totalMatchedProducts = filteredBrands.reduce(
+        (sum, b) => sum + (b.products ? b.products.length : 0),
+        0
+      );
+      const isFiltering =
+        filterState.query.trim().length > 0 ||
+        filterState.inStockOnly ||
+        filterState.sortBy !== "default";
+
+      if (filterStatusBar && filterCountEl) {
+        if (isFiltering) {
+          filterStatusBar.classList.remove("hidden");
+          filterCountEl.textContent =
+            totalMatchedProducts === 0
+              ? "لم يتم العثور على منتجات مطابقة"
+              : totalMatchedProducts === 1
+                ? "تم العثور على منتج واحد"
+                : `تم العثور على ${totalMatchedProducts} منتجات`;
+        } else {
+          filterStatusBar.classList.add("hidden");
+        }
+      }
+
+      if (filteredBrands.length === 0) {
+        mainContainer.innerHTML = `
+          <div class="max-w-md mx-auto py-14 px-6 rounded-3xl glass-card border border-white/10 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-cyan-400">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-black text-white">لا توجد نتائج مطابقة</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              جرّب البحث بكلمة أخرى أو إلغاء فلتر «المتوفر فقط» لعرض جميع الـ Vapes المتاحة.
+            </p>
+            <button
+              type="button"
+              onclick="resetAllFilters()"
+              class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-extrabold text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 shadow-neon-mix transition-all active:scale-95 cursor-pointer"
+            >
+              <span>عرض جميع المنتجات</span>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      mainContainer.innerHTML = filteredBrands
         .map((brand) => {
           const cardsHTML = (brand.products || [])
-            .map((product) => {
-              const outOfStock = !product.inStock;
-              const safeId = escapeHtml(product.id);
-              const safeName = escapeHtml(product.name);
-              const safeBrandName = escapeHtml(brand.brandName);
-              const safeBrandJs = brand.brandName.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
-              const productNotes = (product.notes || "").trim();
-
-              return `
-                <article
-                  id="card-${safeId}"
-                  class="group relative flex flex-col rounded-3xl glass-card overflow-hidden transition-all duration-300 ${
-                    outOfStock
-                      ? "opacity-60 grayscale-[35%]"
-                      : "hover:border-purple-500/40 hover:-translate-y-1 hover:shadow-neon-mix"
-                  }"
-                >
-                  <!-- حاوية صورة المنتج القابلة للضغط لفتح صفحة التفاصيل -->
-                  <div
-                    onclick="openProductDetail('${safeId}')"
-                    role="button"
-                    tabindex="0"
-                    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductDetail('${safeId}');}"
-                    class="relative aspect-[4/3] w-full bg-[#12121D] overflow-hidden border-b border-white/[0.06] cursor-pointer"
-                    aria-label="عرض مواصفات ${safeName}"
-                  >
-                    ${
-                      product.image && product.image.trim() !== ""
-                        ? `<img
-                            src="${escapeHtml(product.image)}"
-                            alt="${safeName}"
-                            loading="lazy"
-                            onerror="handleProductImageError(this, '${safeBrandJs}')"
-                            class="w-full h-full object-cover transition-transform duration-500 ${
-                              outOfStock ? "" : "group-hover:scale-105"
-                            }"
-                          />`
-                        : createNeonVapeFallbackSVG(brand.brandName)
-                    }
-
-                    <!-- شارة اسم الشركة في زاوية الصورة -->
-                    <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-[#0A0A0F]/80 backdrop-blur-md border border-white/10 text-[11px] font-extrabold text-cyan-300">
-                      ${safeBrandName}
-                    </span>
-
-                    <!-- تلميح لفتح صفحة المواصفات -->
-                    <span class="absolute bottom-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#0A0A0F]/80 backdrop-blur-md border border-white/15 text-[11px] font-bold text-slate-200 group-hover:border-cyan-400/50 group-hover:text-cyan-300 transition-colors">
-                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                      <span>المواصفات</span>
-                    </span>
-
-                    <!-- شارة "نفد من المخزون" عند ضبط inStock على false -->
-                    ${
-                      outOfStock
-                        ? `
-                          <div class="absolute inset-0 bg-black/45 flex items-center justify-center p-4">
-                            <span class="px-4 py-2 rounded-xl bg-rose-600/90 backdrop-blur-md border border-rose-300/40 text-xs sm:text-sm font-black text-white shadow-lg">
-                              نفد من المخزون
-                            </span>
-                          </div>
-                        `
-                        : ""
-                    }
-                  </div>
-
-                  <!-- تفاصيل المنتج والسعر وأزرار التحكم -->
-                  <div class="flex-1 flex flex-col justify-between p-5 gap-4">
-                    <div
-                      onclick="openProductDetail('${safeId}')"
-                      class="space-y-2 cursor-pointer"
-                    >
-                      <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-cyan-300 transition-colors leading-snug">
-                        ${safeName}
-                      </h3>
-                      ${
-                        productNotes
-                          ? `<p class="text-xs text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(productNotes)}</p>`
-                          : ""
-                      }
-                      <div class="flex items-center justify-between pt-1">
-                        <span class="text-xs font-semibold text-slate-400">السعر</span>
-                        <span class="text-xl font-black bg-gradient-to-l from-purple-400 to-cyan-400 bg-clip-text text-transparent dir-ltr">
-                          ${formatPrice(product.price)}
-                        </span>
-                      </div>
-                    </div>
-
-                    <!-- حاوية زر الإضافة / أزرار الكمية -->
-                    <div id="action-${safeId}">
-                      ${getProductActionHTML(product)}
-                    </div>
-                  </div>
-                </article>
-              `;
-            })
+            .map((product) => buildProductCardHTML(product, brand.brandName, "action"))
             .join("");
 
           return `
@@ -1231,12 +2279,206 @@
     }
 
     /*************************************************************************
-     * 7.5) صفحة تفاصيل الفيب (المواصفات والملاحظات)
+     * 8.5) إدارة قائمة المفضلة (Wishlist Management & Modal)
+     *************************************************************************/
+    function loadWishlistFromStorage() {
+      const raw = safeStorageGet(localStorage, WISHLIST_STORAGE_KEY);
+      wishlist = new Set();
+      if (!raw) return;
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          parsed.forEach((id) => {
+            if (productsMap.has(id)) {
+              wishlist.add(id);
+            }
+          });
+        }
+      } catch (err) {
+        wishlist = new Set();
+      }
+    }
+
+    function saveWishlistToStorage() {
+      safeStorageSet(localStorage, WISHLIST_STORAGE_KEY, JSON.stringify([...wishlist]));
+    }
+
+    window.toggleWishlist = function (productId, event) {
+      if (event) event.stopPropagation();
+      if (!productsMap.has(productId)) return;
+
+      if (wishlist.has(productId)) {
+        wishlist.delete(productId);
+        showToast("تمت الإزالة من المفضلة");
+      } else {
+        wishlist.add(productId);
+        showToast("تمت الإضافة إلى المفضلة ❤️");
+      }
+
+      saveWishlistToStorage();
+      refreshWishlistButtonsForProduct(productId);
+      updateWishlistUI();
+    };
+
+    window.clearAllWishlist = function () {
+      const prevIds = [...wishlist];
+      wishlist.clear();
+      saveWishlistToStorage();
+      prevIds.forEach((id) => refreshWishlistButtonsForProduct(id));
+      updateWishlistUI();
+      showToast("تم تفريغ قائمة المفضلة");
+    };
+
+    function refreshWishlistButtonsForProduct(productId) {
+      const isFav = wishlist.has(productId);
+      document
+        .querySelectorAll(`[data-wishlist-btn="${CSS.escape(productId)}"]`)
+        .forEach((btn) => {
+          btn.setAttribute("aria-label", isFav ? "إزالة من المفضلة" : "إضافة للمفضلة");
+          btn.setAttribute("title", isFav ? "إزالة من المفضلة" : "إضافة للمفضلة");
+
+          if (isFav) {
+            btn.classList.remove(
+              "bg-[#0A0A0F]/75",
+              "border-white/15",
+              "text-slate-300",
+              "hover:border-rose-400/50",
+              "hover:text-rose-300"
+            );
+            btn.classList.add(
+              "bg-rose-500/25",
+              "border-rose-400/60",
+              "text-rose-400",
+              "shadow-[0_0_15px_rgba(244,63,94,0.35)]"
+            );
+          } else {
+            btn.classList.remove(
+              "bg-rose-500/25",
+              "border-rose-400/60",
+              "text-rose-400",
+              "shadow-[0_0_15px_rgba(244,63,94,0.35)]"
+            );
+            btn.classList.add(
+              "bg-[#0A0A0F]/75",
+              "border-white/15",
+              "text-slate-300",
+              "hover:border-rose-400/50",
+              "hover:text-rose-300"
+            );
+          }
+
+          const svg = btn.querySelector("svg");
+          if (svg) {
+            svg.setAttribute("fill", isFav ? "currentColor" : "none");
+          }
+        });
+    }
+
+    function updateWishlistUI() {
+      const countBadge = document.getElementById("navWishlistCount");
+      const clearBtn = document.getElementById("clearWishlistBtn");
+      const modalContent = document.getElementById("wishlistModalContent");
+      const count = wishlist.size;
+
+      if (countBadge) {
+        countBadge.textContent = count;
+        if (count > 0) {
+          countBadge.classList.remove("hidden");
+          countBadge.classList.add("flex");
+        } else {
+          countBadge.classList.add("hidden");
+          countBadge.classList.remove("flex");
+        }
+      }
+
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", count === 0);
+      }
+
+      if (!modalContent) return;
+
+      if (count === 0) {
+        modalContent.innerHTML = `
+          <div class="max-w-md mx-auto py-12 px-6 text-center space-y-5">
+            <div class="w-20 h-20 mx-auto rounded-full bg-rose-500/10 border border-rose-500/25 flex items-center justify-center text-rose-400 shadow-[0_0_30px_rgba(244,63,94,0.18)]">
+              <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+              </svg>
+            </div>
+            <div class="space-y-2">
+              <h2 class="text-xl font-black text-white">قائمة المفضلة فاضية</h2>
+              <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                لسا ما ضفت شي لمفضلتك، تصفح المتجر واضغط على القلب ❤️ لتحفظ المنتجات يلي عجبتك.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="closeWishlistModal(); navigateToAllProducts();"
+              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl text-sm font-extrabold text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 shadow-neon-mix transition-all active:scale-95 cursor-pointer"
+            >
+              <span>تصفح المنتجات</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const cardsHTML = [...wishlist]
+        .map((id) => productsMap.get(id))
+        .filter(Boolean)
+        .map((product) => buildProductCardHTML(product, product.brandName, "wishlist-action"))
+        .join("");
+
+      modalContent.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          ${cardsHTML}
+        </div>
+      `;
+    }
+
+    window.openWishlistModal = function () {
+      closeAllNavDropdowns();
+      closeMobileMenu();
+      const modal = document.getElementById("wishlistModal");
+      if (!modal || !modal.classList.contains("hidden")) return;
+
+      updateWishlistUI();
+      modal.scrollTop = 0;
+      modal.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        modal.classList.remove("opacity-0");
+      });
+      pushModalHistory("wishlist");
+      syncBodyScrollLock();
+    };
+
+    window.closeWishlistModal = function (fromPopstate = false) {
+      const modal = document.getElementById("wishlistModal");
+      if (!modal || modal.classList.contains("hidden")) return;
+
+      modal.classList.add("opacity-0");
+      setTimeout(() => {
+        modal.classList.add("hidden");
+        syncBodyScrollLock();
+      }, 280);
+
+      if (!fromPopstate) {
+        popModalHistoryIfTop("wishlist");
+      }
+    };
+
+    /*************************************************************************
+     * 8.8) صفحة تفاصيل الفيب (المواصفات والملاحظات)
      *************************************************************************/
     window.openProductDetail = function (productId) {
       const product = productsMap.get(productId);
       if (!product) return;
 
+      const wasHidden = !isModalVisible("productDetailModal");
       currentOpenProductId = productId;
 
       const modal = document.getElementById("productDetailModal");
@@ -1246,19 +2488,19 @@
       const safeId = escapeHtml(product.id);
       const safeName = escapeHtml(product.name);
       const safeBrandName = escapeHtml(product.brandName);
-      const safeBrandJs = product.brandName.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      const safeBrandJs = escapeJsStr(product.brandName);
       const productNotes = (product.notes || "").trim();
 
       if (headerBrand) headerBrand.textContent = product.brandName;
 
-      // تجهيز بطاقات المواصفات
-      const specsList = Array.isArray(product.specs) && product.specs.length > 0
-        ? product.specs
-        : [
-            { label: "الشركة المصنعة", value: product.brandName },
-            { label: "النوع", value: "Disposable Vape" },
-            { label: "الحالة", value: outOfStock ? "نفد من المخزون" : "متوفر حالياً" },
-          ];
+      const specsList =
+        Array.isArray(product.specs) && product.specs.length > 0
+          ? product.specs
+          : [
+              { label: "الشركة المصنعة", value: product.brandName },
+              { label: "النوع", value: "Disposable Vape" },
+              { label: "الحالة", value: outOfStock ? "نفد من المخزون" : "متوفر حالياً" },
+            ];
 
       const specsHTML = specsList
         .map(
@@ -1273,7 +2515,6 @@
 
       const notesHTML = productNotes
         ? `
-          <!-- قسم الشرح والوصف تحت المواصفات -->
           <div class="space-y-3 pt-2">
             <div class="flex items-center gap-2">
               <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-cyan-400 to-purple-500"></span>
@@ -1310,12 +2551,16 @@
               }">
                 ${outOfStock ? "نفد من المخزون" : "متوفر للطلب الآن"}
               </span>
+
+              <!-- زر المفضلة داخل صفحة التفاصيل -->
+              <div class="absolute top-4 left-4">
+                ${getWishlistHeartBtnHTML(product.id, "w-10 h-10")}
+              </div>
             </div>
           </div>
 
           <!-- العمود الثاني: الاسم والسعر والمواصفات والملاحظات -->
           <div class="lg:col-span-7 space-y-6">
-            <!-- العنوان والسعر -->
             <div class="space-y-3 pb-5 border-b border-white/10">
               <div class="flex items-center gap-2">
                 <span class="px-3 py-1 rounded-lg bg-cyan-500/15 border border-cyan-500/30 text-xs font-extrabold text-cyan-300">
@@ -1376,10 +2621,14 @@
       requestAnimationFrame(() => {
         modal.classList.remove("opacity-0");
       });
-      document.body.classList.add("overflow-hidden");
+
+      if (wasHidden) {
+        pushModalHistory("detail");
+      }
+      syncBodyScrollLock();
     };
 
-    window.closeProductDetail = function () {
+    window.closeProductDetail = function (fromPopstate = false) {
       const modal = document.getElementById("productDetailModal");
       if (!modal || modal.classList.contains("hidden")) return;
 
@@ -1387,16 +2636,16 @@
       modal.classList.add("opacity-0");
       setTimeout(() => {
         modal.classList.add("hidden");
-        const drawer = document.getElementById("cartDrawer");
-        const isCartOpen = drawer && !drawer.classList.contains("-translate-x-full");
-        if (!isCartOpen) {
-          document.body.classList.remove("overflow-hidden");
-        }
+        syncBodyScrollLock();
       }, 280);
+
+      if (!fromPopstate) {
+        popModalHistoryIfTop("detail");
+      }
     };
 
     /*************************************************************************
-     * 8) إدارة سلة الطلبات والتحديث الفوري للواجهة (Cart Management)
+     * 9) إدارة سلة الطلبات والتحديث الفوري للواجهة (Cart Management)
      *************************************************************************/
     function loadCartFromStorage() {
       const raw = safeStorageGet(localStorage, CART_STORAGE_KEY);
@@ -1464,12 +2713,13 @@
       if (!product) return;
 
       const actionHTML = getProductActionHTML(product);
-      const actionBox = document.getElementById(`action-${productId}`);
-      if (actionBox) {
-        actionBox.innerHTML = actionHTML;
-      }
 
-      // تحديث أزرار الكمية داخل صفحة تفاصيل السحبة أيضاً في حال كانت مفتوحة
+      const actionBox = document.getElementById(`action-${productId}`);
+      if (actionBox) actionBox.innerHTML = actionHTML;
+
+      const wishlistActionBox = document.getElementById(`wishlist-action-${productId}`);
+      if (wishlistActionBox) wishlistActionBox.innerHTML = actionHTML;
+
       const detailActionBox = document.getElementById(`detail-action-${productId}`);
       if (detailActionBox) {
         detailActionBox.innerHTML = actionHTML;
@@ -1559,7 +2809,7 @@
 
         itemsList.innerHTML = items
           .map(({ product, qty, subtotal }) => {
-            const safeId = escapeHtml(product.id);
+            const safeJsId = escapeJsStr(product.id);
             return `
               <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3">
                 <div class="flex items-start justify-between gap-3">
@@ -1574,7 +2824,7 @@
 
                   <button
                     type="button"
-                    onclick="removeProductFromCart('${safeId}')"
+                    onclick="removeProductFromCart('${safeJsId}')"
                     aria-label="حذف المنتج"
                     class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
                   >
@@ -1588,7 +2838,7 @@
                   <div class="flex items-center gap-2">
                     <button
                       type="button"
-                      onclick="incrementProduct('${safeId}')"
+                      onclick="incrementProduct('${safeJsId}')"
                       class="w-7 h-7 rounded-lg bg-gradient-to-r from-purple-600 to-cyan-500 text-white font-black text-sm flex items-center justify-center active:scale-90 cursor-pointer"
                     >
                       +
@@ -1596,7 +2846,7 @@
                     <span class="text-sm font-black text-white min-w-[24px] text-center dir-ltr">${qty}</span>
                     <button
                       type="button"
-                      onclick="decrementProduct('${safeId}')"
+                      onclick="decrementProduct('${safeJsId}')"
                       class="w-7 h-7 rounded-lg bg-white/10 hover:bg-rose-500/30 text-white font-black text-sm flex items-center justify-center active:scale-90 cursor-pointer"
                     >
                       −
@@ -1616,6 +2866,10 @@
     }
 
     window.openCartDrawer = function () {
+      if (isCartDrawerOpen()) return;
+      closeAllNavDropdowns();
+      closeMobileMenu();
+
       const overlay = document.getElementById("cartOverlay");
       const drawer = document.getElementById("cartDrawer");
       overlay.classList.remove("hidden");
@@ -1623,23 +2877,24 @@
         overlay.classList.remove("opacity-0");
         drawer.classList.remove("-translate-x-full");
       });
-      document.body.classList.add("overflow-hidden");
+      pushModalHistory("cart");
+      syncBodyScrollLock();
     };
 
-    window.closeCartDrawer = function () {
+    window.closeCartDrawer = function (fromPopstate = false) {
+      if (!isCartDrawerOpen()) return;
       const overlay = document.getElementById("cartOverlay");
       const drawer = document.getElementById("cartDrawer");
       overlay.classList.add("opacity-0");
       drawer.classList.add("-translate-x-full");
       setTimeout(() => {
         overlay.classList.add("hidden");
-        // الحفاظ على قفل تمرير الخلفية إذا كانت صفحة تفاصيل السحبة ما زالت مفتوحة
-        const detailModal = document.getElementById("productDetailModal");
-        const isDetailOpen = detailModal && !detailModal.classList.contains("hidden");
-        if (!isDetailOpen) {
-          document.body.classList.remove("overflow-hidden");
-        }
+        syncBodyScrollLock();
       }, 300);
+
+      if (!fromPopstate) {
+        popModalHistoryIfTop("cart");
+      }
     };
 
     function clearAllCartItems() {
@@ -1652,7 +2907,7 @@
     }
 
     /*************************************************************************
-     * 9) تجميع الطلب وإرساله عبر واتساب مع تشفير encodeURIComponent
+     * 10) تجميع الطلب وإرساله عبر واتساب مع تشفير encodeURIComponent
      *************************************************************************/
     function handleSendWhatsAppOrder() {
       const { items, totalItems, totalPrice } = getCartSummary();
@@ -1686,7 +2941,6 @@
 
       errorBox.classList.add("hidden");
 
-      // بناء نص الرسالة العربية المنسقة
       const lines = [
         `مرحباً ${storeConfig.storeName}، أود تأكيد طلب Vape جديد:`,
         "──────────────────",
@@ -1722,7 +2976,7 @@
     }
 
     /*************************************************************************
-     * 10) تشغيل الموقع عند اكتمال تحميل الصفحة
+     * 11) تشغيل الموقع عند اكتمال تحميل الصفحة
      *************************************************************************/
     document.addEventListener("DOMContentLoaded", () => {
       // 1. تحميل هوية المتجر
@@ -1731,17 +2985,53 @@
       // 2. التحقق من العمر (+18)
       initAgeGate();
 
-      // 3. جلب الشركات والمنتجات من products.json ثم بناء الواجهة والسلة تلقائياً
+      // 3. جلب الشركات والمنتجات من products.json ثم بناء الواجهة والسلة والمفضلة تلقائياً
       loadProductsData();
 
-      // 4. ربط أزرار السلة والتوصيل وصفحة تفاصيل السحبة
+      // 4. ربط أزرار السلة والتوصيل والصفحات المنبثقة
       document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
       document.getElementById("floatingCartBtn").addEventListener("click", openCartDrawer);
-      document.getElementById("closeCartBtn").addEventListener("click", closeCartDrawer);
-      document.getElementById("cartOverlay").addEventListener("click", closeCartDrawer);
+      document.getElementById("closeCartBtn").addEventListener("click", () => closeCartDrawer());
+      document.getElementById("cartOverlay").addEventListener("click", () => closeCartDrawer());
       document.getElementById("clearCartBtn").addEventListener("click", clearAllCartItems);
       document.getElementById("sendWhatsappBtn").addEventListener("click", handleSendWhatsAppOrder);
-      document.getElementById("closeProductDetailBtn").addEventListener("click", closeProductDetail);
+      document.getElementById("closeProductDetailBtn").addEventListener("click", () => closeProductDetail());
+      document.getElementById("mobileMenuToggleBtn").addEventListener("click", toggleMobileMenu);
+
+      // إغلاق نافذة "من نحن" عند الضغط على الخلفية
+      document.getElementById("aboutModal").addEventListener("click", (e) => {
+        if (e.target === e.currentTarget) {
+          closeAboutModal();
+        }
+      });
+
+      // ربط البحث والترتيب الفوري
+      const searchInput = document.getElementById("productSearchInput");
+      if (searchInput) {
+        searchInput.addEventListener("input", (e) => {
+          filterState.query = e.target.value;
+          updateFilterControlsUI();
+          renderBrandBar();
+          renderProducts();
+          setupIntersectionObserver();
+        });
+      }
+
+      const sortSelect = document.getElementById("sortProductsSelect");
+      if (sortSelect) {
+        sortSelect.addEventListener("change", (e) => {
+          filterState.sortBy = e.target.value;
+          renderProducts();
+          setupIntersectionObserver();
+        });
+      }
+
+      // إغلاق القوائم المنسدلة عند الضغط خارجها
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".nav-dropdown-wrapper")) {
+          closeAllNavDropdowns();
+        }
+      });
 
       // إخفاء رسالة الخطأ فور بدء المستخدم بالكتابة في حقول التوصيل
       ["customerName", "customerPhone", "customerAddress"].forEach((fieldId) => {
@@ -1753,14 +3043,19 @@
         });
       });
 
-      // إغلاق السلة أو صفحة التفاصيل بزر Escape من لوحة المفاتيح
+      // إغلاق النوافذ المفتوحة بزر Escape من لوحة المفاتيح
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          const drawer = document.getElementById("cartDrawer");
-          if (!drawer.classList.contains("-translate-x-full")) {
+          closeAllNavDropdowns();
+          closeMobileMenu();
+          if (isCartDrawerOpen()) {
             closeCartDrawer();
-          } else if (currentOpenProductId) {
+          } else if (isModalVisible("aboutModal")) {
+            closeAboutModal();
+          } else if (isModalVisible("productDetailModal")) {
             closeProductDetail();
+          } else if (isModalVisible("wishlistModal")) {
+            closeWishlistModal();
           }
         }
       });
