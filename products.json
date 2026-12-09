@@ -1,0 +1,44 @@
+[
+  {
+    "brandId": "brand-elfbar",
+    "brandName": "ELFBAR",
+    "brandTagline": "نكهات متوازنة وأداء ثابت حتى آخر سحبة",
+    "products": [
+      {
+        "id": "elf-bc10000-blueberry-ice",
+        "name": "ELFBAR BC10000 - توت أزرق آيس (10,000 سحبة)",
+        "price": 15,
+        "image": "",
+        "inStock": true,
+        "specs": [
+          { "label": "عدد السحبات", "value": "حتى 10,000 سحبة" },
+          { "label": "النكهة", "value": "توت أزرق بارد (Blueberry Ice)" },
+          { "label": "تركيز النيكوتين", "value": "5% (50mg)" },
+          { "label": "البطارية والشحن", "value": "620mAh قابلة للشحن (Type-C)" }
+        ],
+        "notes": "خيار ممتاز لمحبي النكهات الفاكهية الباردة مع ميزة الحماية من السحب الجاف للحفاظ على نقاء الطعم."
+      }
+    ]
+  },
+  {
+    "brandId": "brand-vozol",
+    "brandName": "VOZOL",
+    "brandTagline": "Vapes عالية السعة بتقنية كويل ميش مطورة",
+    "products": [
+      {
+        "id": "vozol-star12000-watermelon-ice",
+        "name": "VOZOL Star 12000 - بطيخ مثلج (12,000 سحبة)",
+        "price": 17,
+        "image": "",
+        "inStock": true,
+        "specs": [
+          { "label": "عدد السحبات", "value": "حتى 12,000 سحبة" },
+          { "label": "النكهة", "value": "بطيخ أحمر مثلج (Watermelon Ice)" },
+          { "label": "تركيز النيكوتين", "value": "5% (50mg)" },
+          { "label": "الشحن", "value": "شحن سريع Type-C" }
+        ],
+        "notes": "تتميز بغطاء حماية للمبسم وتقنية S.i.L.C التي تمنح سحبة ناعمة وثابتة."
+      }
+    ]
+  }
+]
