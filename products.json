@@ -5,32 +5,6 @@
     "brandTagline": "Vapes عالية السعة بتقنية كويل ميش مطورة",
     "products": [
       {
-        "id": "vozol-star12000-watermelon-ice",
-        "name": "VOZOL Star 12000 - بطيخ مثلج (12,000 سحبة)",
-        "price": 17,
-        "image": "",
-        "inStock": true,
-        "specs": [
-          {
-            "label": "عدد السحبات",
-            "value": "حتى 12,000 سحبة"
-          },
-          {
-            "label": "النكهة",
-            "value": "بطيخ أحمر مثلج (Watermelon Ice)"
-          },
-          {
-            "label": "تركيز النيكوتين",
-            "value": "5% (50mg)"
-          },
-          {
-            "label": "الشحن",
-            "value": "شحن سريع Type-C"
-          }
-        ],
-        "notes": "تتميز بغطاء حماية للمبسم وتقنية S.i.L.C التي تمنح سحبة ناعمة وثابتة."
-      },
-      {
         "id": "VOZOL-vozol-gear-ice-sweet-5-mxgd3mp1",
         "name": "VOZOL Gear Ice & Sweet 50000 Puff بطيخ وعلكة",
         "price": 20,
