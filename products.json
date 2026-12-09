@@ -3,29 +3,6 @@
     "brandId": "brand-vozol",
     "brandName": "VOZOL",
     "brandTagline": "Vapes عالية السعة بتقنية كويل ميش مطورة",
-    "products": [
-      {
-        "id": "VOZOL-vozol-gear-ice-sweet-5-mxgd3mp1",
-        "name": "VOZOL Gear Ice & Sweet 50000 Puff بطيخ وعلكة",
-        "price": 20,
-        "image": "images/vape-1796834888480.jpg",
-        "inStock": true,
-        "specs": [
-          {
-            "label": "عدد السحبات",
-            "value": "50,000 سحبة"
-          },
-          {
-            "label": "النكهة",
-            "value": "بطيخ وعلكة"
-          },
-          {
-            "label": "النيكوتين",
-            "value": "5%"
-          }
-        ],
-        "notes": "حتى 50,000 سحبة لاستخدام طويل جداً\nإمكانية تعديل مستوى البرودة (Ice) و درجة الحلاوة (Sweet)\nشاشة 3D Curved Display لعرض البطارية والإعدادات\nبطارية 1100mAh قابلة للشحن\nTriple Mesh Coil لنكهة قوية وبخار كثيف\nتحكم بتدفق الهواء بمرحلتين (MTL / RDL)\nسحب تلقائي (Draw Activated) بدون أزرار\nغطاء حماية للفوهة للحفاظ على النظافة\nتقنية S.i.L.C Tech لأداء ثابت وجودة عالية"
-      }
-    ]
+    "products": []
   }
 ]
