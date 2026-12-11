@@ -76,7 +76,7 @@
 
     /* تأثير الزجاج الشفاف للأشرطة الثابتة */
     .glass-bar {
-      background: rgba(10, 10, 15, 0.82);
+      background: rgba(10, 10, 15, 0.86);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
     }
@@ -172,41 +172,114 @@
     </div>
   </div>
 
-  <!-- ==================== 2. الشريط العلوي (Navbar) ==================== -->
+  <!-- ==================== 1.5 شريط المزايا العلوي (Announcement Bar) ==================== -->
+  <div class="relative z-40 bg-gradient-to-l from-purple-600 via-indigo-600 to-cyan-500 text-white">
+    <div class="max-w-7xl mx-auto px-3 py-1.5 flex items-center justify-center gap-4 sm:gap-8 text-[11px] sm:text-xs font-extrabold tracking-wide">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+        <span>توصيل سريع</span>
+      </span>
+      <span class="text-white/50">•</span>
+      <span class="inline-flex items-center gap-1.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+        <span>منتجات أصلية 100%</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- ==================== 2. الشريط العلوي (Navbar - متناظر للهاتف ومتكامل للكمبيوتر) ==================== -->
   <header class="sticky top-0 z-40 glass-bar border-b border-white/[0.08]">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-[72px] flex items-center justify-between gap-2 sm:gap-4">
-      <!-- يمين الشريط: زر القائمة للموبايل + شعار المتجر -->
-      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-        <!-- زر فتح القائمة على الهواتف والأجهزة اللوحية -->
+
+    <!-- (أ) شريط الهاتف المتناظر (يمين: قائمة + مفضلة | وسط: الشعار | يسار: سلة + بحث) -->
+    <div class="flex lg:hidden items-center justify-between gap-2 px-3 h-[68px]">
+      <!-- يمين الشريط على الهاتف: زر القائمة + زر المفضلة -->
+      <div class="flex items-center gap-1.5 shrink-0">
         <button
           id="mobileMenuToggleBtn"
           type="button"
           aria-label="فتح القائمة الرئيسية"
           aria-expanded="false"
-          class="lg:hidden w-10 h-10 rounded-xl glass-card hover:border-purple-400/50 flex items-center justify-center text-slate-200 hover:text-white transition-all active:scale-95 cursor-pointer shrink-0"
+          class="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 flex items-center justify-center text-slate-100 transition-all active:scale-95 cursor-pointer"
         >
-          <svg id="mobileMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          <svg id="mobileMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
 
-        <!-- شعار المتجر (زر يعيدك للصفحة الرئيسية) -->
-        <a
-          href="#top"
-          onclick="navigateToHome(event)"
-          class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0"
+        <button
+          type="button"
+          onclick="openWishlistModal()"
+          aria-label="قائمة المفضلة"
+          class="relative w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 flex items-center justify-center text-slate-100 hover:text-rose-300 transition-all active:scale-95 cursor-pointer"
         >
-          <div id="navLogoContainer" class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            <!-- يتم تعبئته تلقائياً من storeConfig مع شعارك -->
-          </div>
-        </a>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+          </svg>
+          <span
+            class="js-wishlist-count hidden absolute -top-1.5 -left-1.5 min-w-[19px] h-[19px] px-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-[10px] font-black text-white items-center justify-center shadow-md"
+          >
+            0
+          </span>
+        </button>
       </div>
 
-      <!-- وسط الشريط: روابط التنقل الرئيسية (تظهر على الشاشات الكبيرة) -->
-      <nav aria-label="التنقل الرئيسي" class="hidden lg:flex items-center gap-1 xl:gap-2">
+      <!-- وسط الشريط على الهاتف: شعار واسم المتجر -->
+      <a
+        href="#top"
+        onclick="navigateToHome(event)"
+        class="flex items-center justify-center min-w-0 flex-1 px-1 focus:outline-none"
+      >
+        <div class="js-mobile-logo-container flex items-center gap-2 min-w-0 max-w-full">
+          <!-- يتم تعبئته تلقائياً من storeConfig -->
+        </div>
+      </a>
+
+      <!-- يسار الشريط على الهاتف: زر السلة + زر البحث -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          type="button"
+          onclick="openCartDrawer()"
+          aria-label="فتح سلة الطلبات"
+          class="relative w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 flex items-center justify-center text-slate-100 hover:text-cyan-300 transition-all active:scale-95 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span
+            class="js-cart-count absolute -top-1.5 -left-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-[11px] font-black text-white flex items-center justify-center shadow-md"
+          >
+            0
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onclick="focusSearchBar()"
+          aria-label="البحث عن منتج"
+          class="w-10 h-10 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/15 flex items-center justify-center text-slate-100 hover:text-cyan-300 transition-all active:scale-95 cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- (ب) شريط الشاشات الكبيرة (Desktop Navbar) -->
+    <div class="hidden lg:flex max-w-7xl mx-auto px-6 h-[72px] items-center justify-between gap-4">
+      <!-- يمين الشريط: شعار المتجر -->
+      <a
+        href="#top"
+        onclick="navigateToHome(event)"
+        class="flex items-center gap-3 group focus:outline-none min-w-0"
+      >
+        <div id="navLogoContainer" class="flex items-center gap-3 min-w-0">
+          <!-- يتم تعبئته تلقائياً من storeConfig مع شعارك -->
+        </div>
+      </a>
+
+      <!-- وسط الشريط: روابط التنقل الرئيسية -->
+      <nav aria-label="التنقل الرئيسي" class="flex items-center gap-1 xl:gap-2">
         <button
           type="button"
           onclick="navigateToHome(event)"
@@ -304,7 +377,7 @@
       </nav>
 
       <!-- يسار الشريط: أزرار البحث + المفضلة + سلة الطلبات -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+      <div class="flex items-center gap-2.5 shrink-0">
         <!-- زر البحث السريع -->
         <button
           id="navSearchBtn"
@@ -312,7 +385,7 @@
           onclick="focusSearchBar()"
           aria-label="البحث عن منتج"
           title="بحث"
-          class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl glass-card hover:border-cyan-400/50 hover:shadow-neon-cyan flex items-center justify-center text-slate-200 hover:text-cyan-300 transition-all duration-200 active:scale-95 cursor-pointer"
+          class="w-11 h-11 rounded-2xl glass-card hover:border-cyan-400/50 hover:shadow-neon-cyan flex items-center justify-center text-slate-200 hover:text-cyan-300 transition-all duration-200 active:scale-95 cursor-pointer"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -326,14 +399,14 @@
           onclick="openWishlistModal()"
           aria-label="قائمة المفضلة"
           title="قائمة المفضلة"
-          class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-2xl glass-card hover:border-rose-400/50 hover:text-rose-300 flex items-center justify-center text-slate-200 transition-all duration-200 active:scale-95 cursor-pointer"
+          class="relative w-11 h-11 rounded-2xl glass-card hover:border-rose-400/50 hover:text-rose-300 flex items-center justify-center text-slate-200 transition-all duration-200 active:scale-95 cursor-pointer"
         >
           <svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
           </svg>
           <span
             id="navWishlistCount"
-            class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-[11px] font-black text-white items-center justify-center shadow-md"
+            class="js-wishlist-count hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-[11px] font-black text-white items-center justify-center shadow-md"
           >
             0
           </span>
@@ -343,91 +416,119 @@
         <button
           id="openCartBtn"
           type="button"
-          class="relative flex items-center gap-2 sm:gap-3 px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl glass-card hover:border-cyan-400/50 hover:shadow-neon-cyan transition-all duration-200 active:scale-95 cursor-pointer"
+          class="relative flex items-center gap-3 px-4 py-2.5 rounded-2xl glass-card hover:border-cyan-400/50 hover:shadow-neon-cyan transition-all duration-200 active:scale-95 cursor-pointer"
           aria-label="فتح سلة الطلبات"
         >
           <div class="relative flex items-center justify-center">
-            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
             </svg>
             <span
               id="navCartCount"
-              class="absolute -top-2 -right-2 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-[11px] font-black text-white flex items-center justify-center shadow-md"
+              class="js-cart-count absolute -top-2 -right-2 min-w-[20px] h-5 px-1 rounded-full bg-gradient-to-r from-purple-600 to-cyan-500 text-[11px] font-black text-white flex items-center justify-center shadow-md"
             >
               0
             </span>
           </div>
 
           <div class="flex flex-col items-start leading-tight">
-            <span class="text-[11px] text-slate-400 font-semibold hidden sm:block">سلة الطلبات</span>
-            <span id="navCartTotal" class="text-xs sm:text-base font-black text-white dir-ltr">$0.00</span>
+            <span class="text-[11px] text-slate-400 font-semibold">سلة الطلبات</span>
+            <span id="navCartTotal" class="text-base font-black text-white dir-ltr">$0.00</span>
           </div>
         </button>
       </div>
     </div>
+  </header>
 
-    <!-- القائمة المنسدلة للهواتف (Mobile Menu) -->
-    <div
-      id="mobileNavMenu"
-      class="hidden lg:hidden border-t border-white/10 bg-[#0C0C15]/95 backdrop-blur-2xl"
-    >
-      <div class="max-w-7xl mx-auto px-4 py-4 space-y-2">
+  <!-- ==================== 2.5 القائمة الجانبية المنزلقة للهاتف (Mobile Slide-Over Drawer) ==================== -->
+  <div
+    id="mobileDrawerOverlay"
+    onclick="closeMobileMenu()"
+    class="fixed inset-0 z-[58] hidden lg:hidden bg-black/75 backdrop-blur-sm opacity-0 transition-opacity duration-300"
+  ></div>
+
+  <aside
+    id="mobileNavDrawer"
+    aria-label="القائمة الرئيسية للهاتف"
+    class="fixed top-0 right-0 z-[60] h-full w-[86%] max-w-[360px] lg:hidden bg-[#0B0B13]/98 backdrop-blur-2xl border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <!-- رأس القائمة الجانبية: الشعار + زر الإغلاق -->
+    <div class="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-3">
+      <a
+        href="#top"
+        onclick="navigateToHome(event); closeMobileMenu();"
+        class="js-drawer-logo-container flex items-center gap-2.5 min-w-0 focus:outline-none"
+      >
+        <!-- يتم تعبئته تلقائياً من storeConfig -->
+      </a>
+
+      <button
+        type="button"
+        onclick="closeMobileMenu()"
+        aria-label="إغلاق القائمة"
+        class="w-10 h-10 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/15 flex items-center justify-center text-slate-200 hover:text-white transition-all active:scale-95 cursor-pointer shrink-0"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- روابط القائمة الجانبية (نظيفة ومفصولة بخطوط خفيفة بدون العملة والأقسام) -->
+    <div class="flex-1 overflow-y-auto px-5 py-2">
+      <div class="divide-y divide-white/[0.08]">
+        <!-- الصفحة الرئيسية -->
         <button
           type="button"
           onclick="navigateToHome(event); closeMobileMenu();"
-          class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-sm font-extrabold text-white transition-colors cursor-pointer"
+          class="w-full py-4 text-right text-base font-extrabold text-white hover:text-cyan-300 transition-colors cursor-pointer"
         >
-          <span>الصفحة الرئيسية</span>
-          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-          </svg>
+          الصفحة الرئيسية
         </button>
 
+        <!-- جميع المنتجات -->
         <button
           type="button"
           onclick="navigateToAllProducts(event); closeMobileMenu();"
-          class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-white/[0.04] hover:bg-white/[0.08] text-sm font-extrabold text-white transition-colors cursor-pointer"
+          class="w-full py-4 text-right text-base font-extrabold text-white hover:text-cyan-300 transition-colors cursor-pointer"
         >
-          <span>جميع المنتجات</span>
-          <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-          </svg>
+          جميع المنتجات
         </button>
 
-        <!-- تسوق حسب الماركة (للهواتف) -->
-        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] overflow-hidden">
+        <!-- تسوق حسب الماركة (قائمة قابلة للفتح) -->
+        <div>
           <button
             type="button"
             onclick="toggleMobileAccordion('mobileBrandsList', 'mobileBrandsArrow')"
-            class="w-full flex items-center justify-between px-4 py-3 text-sm font-extrabold text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+            class="w-full py-4 flex items-center justify-between text-base font-extrabold text-white hover:text-cyan-300 transition-colors cursor-pointer"
           >
             <span>تسوق حسب الماركة</span>
             <svg id="mobileBrandsArrow" class="w-4 h-4 text-cyan-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div id="mobileBrandsList" class="hidden px-3 pb-3 pt-1 flex flex-wrap gap-2">
+          <div id="mobileBrandsList" class="hidden pb-4 flex flex-wrap gap-2">
             <!-- يتم تعبئة الماركات تلقائياً -->
           </div>
         </div>
 
-        <!-- من نحن (للهواتف مع رابط إنستغرام مباشر للتطبيق) -->
-        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] overflow-hidden">
+        <!-- من نحن (قائمة قابلة للفتح) -->
+        <div>
           <button
             type="button"
             onclick="toggleMobileAccordion('mobileAboutContent', 'mobileAboutArrow')"
-            class="w-full flex items-center justify-between px-4 py-3 text-sm font-extrabold text-white hover:bg-white/[0.05] transition-colors cursor-pointer"
+            class="w-full py-4 flex items-center justify-between text-base font-extrabold text-white hover:text-purple-300 transition-colors cursor-pointer"
           >
             <span>من نحن</span>
             <svg id="mobileAboutArrow" class="w-4 h-4 text-purple-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
-          <div id="mobileAboutContent" class="hidden px-3 pb-3 pt-1 space-y-2">
+          <div id="mobileAboutContent" class="hidden pb-4 space-y-2.5">
             <button
               type="button"
               onclick="closeMobileMenu(); openAboutModal();"
-              class="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] text-right text-xs font-bold text-slate-200 transition-colors cursor-pointer"
+              class="w-full px-4 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.09] border border-white/10 text-right text-xs font-extrabold text-slate-100 transition-colors cursor-pointer"
             >
               نبذة عن متجر Puff Zone
             </button>
@@ -437,7 +538,7 @@
               target="_blank"
               rel="noopener noreferrer"
               onclick="closeMobileMenu(); return openInstagramApp(event);"
-              class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-gradient-to-l from-pink-500/20 to-purple-500/20 border border-pink-400/30 text-xs font-extrabold text-pink-200"
+              class="w-full flex items-center justify-between px-4 py-3 rounded-xl bg-gradient-to-l from-pink-500/20 to-purple-500/20 border border-pink-400/30 text-xs font-extrabold text-pink-200"
             >
               <span class="flex items-center gap-2">
                 <svg class="w-4 h-4 text-pink-400" fill="currentColor" viewBox="0 0 24 24">
@@ -451,47 +552,69 @@
         </div>
       </div>
     </div>
-  </header>
 
-  <!-- ==================== 3. الواجهة الرئيسية (Hero Section) ==================== -->
-  <section id="top" class="relative z-10 pt-10 pb-12 sm:pt-16 sm:pb-16 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto">
-      <div class="relative rounded-[2rem] glass-card p-7 sm:p-12 overflow-hidden border border-white/10 shadow-2xl">
-        <!-- توهج نيون داخلي للواجهة -->
-        <div class="pointer-events-none absolute -top-24 -left-24 w-64 h-64 rounded-full bg-purple-600/25 blur-[90px]"></div>
-        <div class="pointer-events-none absolute -bottom-24 -right-24 w-64 h-64 rounded-full bg-cyan-500/20 blur-[90px]"></div>
+    <!-- أسفل القائمة الجانبية: زر تواصل عبر واتساب بارز -->
+    <div class="p-5 border-t border-white/[0.08] bg-[#080810]/90">
+      <a
+        id="mobileDrawerWhatsappBtn"
+        href="https://wa.me/963947884216"
+        target="_blank"
+        rel="noopener noreferrer"
+        onclick="closeMobileMenu()"
+        class="w-full py-3.5 px-5 rounded-full font-black text-sm text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 shadow-neon-mix flex items-center justify-center gap-2 transition-all active:scale-95"
+      >
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.16 1.59 5.97L0 24l6.26-1.64a11.9 11.9 0 005.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95a11.87 11.87 0 00-3.5-8.41zm-8.46 18.35h-.01a9.9 9.9 0 01-5.05-1.39l-.36-.21-3.71.97.99-3.62-.24-.37a9.89 9.89 0 01-1.52-5.26c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 012.9 7.02c0 5.47-4.45 9.92-9.93 9.92zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+        </svg>
+        <span>تواصل عبر واتساب</span>
+      </a>
+    </div>
+  </aside>
 
-        <div class="relative z-10 text-center max-w-2xl mx-auto space-y-5">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/35 text-xs sm:text-sm font-bold text-purple-200">
-            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-            <span>Vapes جاهزة أصلية 100% — توصيل سريع</span>
-          </div>
+  <!-- ==================== 3. الواجهة الرئيسية + شبكة بطاقات الماركات (تسوّق حسب الماركة) ==================== -->
+  <section id="top" class="relative z-10 pt-9 pb-10 sm:pt-14 sm:pb-14 px-4 sm:px-6 overflow-hidden">
+    <!-- توهج نيون علوي ناعم خلف العنوان -->
+    <div class="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-full bg-gradient-to-r from-purple-600/20 via-indigo-500/15 to-cyan-500/20 blur-[110px]" aria-hidden="true"></div>
 
-          <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
-            أرقى
-            <span class="bg-gradient-to-l from-purple-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
-              الـ Vapes الجاهزة
+    <div class="relative z-10 max-w-7xl mx-auto space-y-8 sm:space-y-10">
+      <!-- ترويسة القسم: ماركات أصلية 100% + العنوان + عدّاد الماركات والمنتجات -->
+      <div class="text-center max-w-2xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-extrabold text-cyan-300">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_10px_#22d3ee] animate-pulse"></span>
+          <span>ماركات أصلية 100%</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+          تسوّق حسب
+          <span class="bg-gradient-to-l from-purple-400 via-fuchsia-400 to-cyan-400 bg-clip-text text-transparent">
+            الماركة
+          </span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mx-auto">
+          أشهر ماركات الفيب العالمية بين إيديك — اختر ماركتك المفضلة وتصفّح كل منتجاتها الأصلية بضغطة زر.
+        </p>
+
+        <!-- كبسولة إحصائيات الماركات والمنتجات الديناميكية -->
+        <div class="pt-1 flex justify-center">
+          <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md text-xs sm:text-sm font-extrabold">
+            <span class="text-slate-200">
+              <span id="heroBrandsCount" class="text-cyan-300 font-black">0</span> ماركة
             </span>
-            بنكهات أصلية وثبات يدوم
-          </h1>
-
-          <p class="text-sm sm:text-lg text-slate-300 leading-relaxed">
-            تصفح أحدث إصدارات الشركات العالمية من الـ Vapes الجاهزة، استعرض المواصفات الكاملة لكل Vape، واطلب مباشرة عبر واتساب بخطوة واحدة.
-          </p>
-
-          <div class="pt-2 flex justify-center">
-            <a
-              href="#brands-catalog"
-              onclick="navigateToAllProducts(event)"
-              class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-gradient-to-r from-purple-600 to-cyan-500 hover:from-purple-500 hover:to-cyan-400 shadow-neon-mix transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
-            >
-              <span>تصفح الـ Vapes</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-              </svg>
-            </a>
+            <span class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+            <span class="text-slate-200">
+              <span id="heroProductsCount" class="text-purple-300 font-black dir-ltr">0</span> منتج أصلي
+            </span>
           </div>
         </div>
+      </div>
+
+      <!-- شبكة بطاقات الماركات (عمودين على الهاتف كما في الصورة، 3-4 أعمدة على الشاشات الأكبر) -->
+      <div
+        id="brandsShowcaseGrid"
+        class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5"
+      >
+        <!-- يتم توليد بطاقات الماركات تلقائياً من products.json -->
       </div>
     </div>
   </section>
@@ -500,7 +623,7 @@
   <nav
     id="stickyBrandBar"
     aria-label="التنقل السريع بين الشركات"
-    class="sticky top-[72px] z-30 glass-bar border-y border-white/[0.08]"
+    class="sticky top-[68px] lg:top-[72px] z-30 glass-bar border-y border-white/[0.08]"
   >
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
       <div
@@ -512,8 +635,30 @@
     </div>
   </nav>
 
+  <!-- ==================== 4.2 شريط عنوان عرض المنتجات وزر العودة للرئيسية ==================== -->
+  <section id="catalogViewHeader" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <button
+        type="button"
+        onclick="navigateToHome(event)"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl glass-card hover:border-cyan-400/50 text-xs sm:text-sm font-extrabold text-white transition-all active:scale-95 cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+        <span>العودة للماركات</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span id="catalogViewTitle" class="px-3.5 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/35 text-xs sm:text-sm font-extrabold text-purple-200">
+          جميع المنتجات
+        </span>
+      </div>
+    </div>
+  </section>
+
   <!-- ==================== 4.5 شريط البحث والفلترة والترتيب ==================== -->
-  <section id="searchFilterSection" class="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-8 sm:pt-10">
+  <section id="searchFilterSection" class="hidden relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-6">
     <div id="searchFilterBox" class="rounded-3xl glass-card p-4 sm:p-5 border border-white/10 space-y-3">
       <div class="flex flex-col md:flex-row items-stretch md:items-center gap-3">
         <!-- حقل البحث -->
@@ -587,7 +732,7 @@
   </section>
 
   <!-- ==================== 5. عرض المنتجات شركة تلو الأخرى ==================== -->
-  <main id="brands-catalog" class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14 sm:space-y-20">
+  <main id="brands-catalog" class="hidden relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14 sm:space-y-20">
     <!-- يتم توليد أقسام الشركات والمنتجات تلقائياً هنا -->
   </main>
 
@@ -1130,6 +1275,10 @@
       sortBy: "default",
     };
 
+    // حالة العرض الحالية: "home" (الماركات فقط بدون الفيبات) | "brand" (منتجات ماركة) | "all" (جميع المنتجات)
+    let currentView = "home";
+    let selectedBrandId = null;
+
     let toastTimer = null;
     let currentOpenProductId = null;
     let brandObserver = null;
@@ -1285,9 +1434,15 @@
       return drawer && !drawer.classList.contains("-translate-x-full");
     }
 
+    function isMobileMenuOpen() {
+      const drawer = document.getElementById("mobileNavDrawer");
+      return drawer && !drawer.classList.contains("translate-x-full");
+    }
+
     // تحديث حالة قفل تمرير الصفحة بناءً على النوافذ المفتوحة حالياً
     function syncBodyScrollLock() {
       const hasOpenLayer =
+        isMobileMenuOpen() ||
         isCartDrawerOpen() ||
         isModalVisible("productDetailModal") ||
         isModalVisible("aboutModal") ||
@@ -1308,7 +1463,9 @@
         return;
       }
 
-      if (isCartDrawerOpen()) {
+      if (isMobileMenuOpen()) {
+        closeMobileMenu(true);
+      } else if (isCartDrawerOpen()) {
         closeCartDrawer(true);
       } else if (isModalVisible("aboutModal")) {
         closeAboutModal(true);
@@ -1316,6 +1473,8 @@
         closeProductDetail(true);
       } else if (isModalVisible("wishlistModal")) {
         closeWishlistModal(true);
+      } else if (currentView !== "home") {
+        navigateToHome(null, true);
       }
     });
 
@@ -1342,6 +1501,8 @@
       loadCartFromStorage();
       loadWishlistFromStorage();
       renderNavBrandMenus();
+      renderBrandsShowcase();
+      syncCatalogViewUI();
       renderBrandBar();
       renderProducts();
       updateCartUI();
@@ -1356,6 +1517,16 @@
 
     async function loadProductsData() {
       const mainContainer = document.getElementById("brands-catalog");
+      const showcaseGrid = document.getElementById("brandsShowcaseGrid");
+
+      if (showcaseGrid) {
+        showcaseGrid.innerHTML = `
+          <div class="col-span-full py-12 flex flex-col items-center justify-center gap-4 text-center">
+            <div class="w-10 h-10 rounded-full border-4 border-purple-500/30 border-t-cyan-400 animate-spin"></div>
+            <p class="text-sm font-bold text-slate-300">جاري تحميل الماركات...</p>
+          </div>
+        `;
+      }
 
       if (mainContainer) {
         mainContainer.innerHTML = `
@@ -1404,10 +1575,12 @@
         console.error("فشل تحميل ملف products.json:", error);
         brandsData = [];
         productsMap.clear();
+        renderBrandsShowcase();
         updateCartUI();
         updateWishlistUI();
 
         if (mainContainer) {
+          mainContainer.classList.remove("hidden");
           mainContainer.innerHTML = `
             <div class="max-w-lg mx-auto my-8 p-7 rounded-3xl glass-card border border-rose-500/30 text-center space-y-4">
               <p class="text-base font-extrabold text-rose-300">تعذر تحميل المنتجات من الملف الخارجي</p>
@@ -1475,15 +1648,23 @@
     };
 
     /*************************************************************************
-     * 6) تهيئة هوية المتجر (الشعار الخاص بك + الاسم + روابط إنستغرام)
+     * 6) تهيئة هوية المتجر (الشعار في الكمبيوتر والهاتف والقائمة الجانبية)
      *************************************************************************/
-    function initStoreIdentity() {
-      document.title = `${storeConfig.storeName} | ${storeConfig.storeSubtitle}`;
+    function buildLogoBlock(container, compact = false) {
+      if (!container) return;
 
-      const navLogoContainer = document.getElementById("navLogoContainer");
+      const iconSize = compact ? "w-9 h-9" : "w-11 h-11";
+      const imgSize = compact ? "h-9 w-auto max-w-[44px]" : "h-11 w-auto max-w-[115px]";
+      const titleClass = compact
+        ? "text-[13px] font-black tracking-wide bg-gradient-to-l from-purple-400 to-cyan-400 bg-clip-text text-transparent truncate"
+        : "text-lg font-black tracking-wide bg-gradient-to-l from-purple-400 to-cyan-400 bg-clip-text text-transparent truncate";
+      const subClass = compact
+        ? "text-[9px] font-semibold text-slate-400 truncate"
+        : "text-[11px] font-semibold text-slate-400 truncate";
+
       const fallbackSvgIcon = `
-        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#0A0A0F] flex items-center justify-center shrink-0 drop-shadow-[0_0_12px_rgba(139,92,246,0.55)]">
-          <svg class="w-10 h-10 sm:w-11 sm:h-11" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <div class="${iconSize} rounded-full bg-[#0A0A0F] flex items-center justify-center shrink-0 drop-shadow-[0_0_12px_rgba(139,92,246,0.55)]">
+          <svg class="${iconSize}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
               <linearGradient id="puffLogoGrad" x1="12" y1="78" x2="88" y2="20" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#9333EA" />
@@ -1501,18 +1682,18 @@
       `;
 
       const brandTextHTML = `
-        <div class="flex flex-col leading-tight min-w-0">
-          <span class="text-sm sm:text-lg font-black tracking-wide bg-gradient-to-l from-purple-400 to-cyan-400 bg-clip-text text-transparent truncate">
+        <div class="flex flex-col leading-tight min-w-0 text-right">
+          <span class="${titleClass}">
             ${escapeHtml(storeConfig.storeName)}
           </span>
-          <span class="text-[10px] sm:text-[11px] font-semibold text-slate-400 truncate hidden xs:block sm:block">
+          <span class="${subClass}">
             ${escapeHtml(storeConfig.storeSubtitle)}
           </span>
         </div>
       `;
 
       if (storeConfig.logoUrl && storeConfig.logoUrl.trim() !== "") {
-        navLogoContainer.innerHTML = "";
+        container.innerHTML = "";
 
         const imgWrapper = document.createElement("div");
         imgWrapper.className = "shrink-0 flex items-center justify-center";
@@ -1520,24 +1701,37 @@
         const img = document.createElement("img");
         img.src = storeConfig.logoUrl.trim();
         img.alt = storeConfig.storeName;
-        img.className = "h-10 sm:h-11 w-auto max-w-[115px] object-contain rounded-lg mix-blend-lighten";
+        img.className = `${imgSize} object-contain rounded-lg mix-blend-lighten`;
         img.onerror = function () {
           imgWrapper.innerHTML = fallbackSvgIcon;
         };
 
         imgWrapper.appendChild(img);
-        navLogoContainer.appendChild(imgWrapper);
+        container.appendChild(imgWrapper);
 
         const textWrap = document.createElement("div");
         textWrap.innerHTML = brandTextHTML;
-        navLogoContainer.appendChild(textWrap.firstElementChild);
+        container.appendChild(textWrap.firstElementChild);
       } else {
-        navLogoContainer.innerHTML = `${fallbackSvgIcon}${brandTextHTML}`;
+        container.innerHTML = `${fallbackSvgIcon}${brandTextHTML}`;
       }
+    }
 
-      // تحديث اسم المتجر وروابط إنستغرام النظيفة في كل المواضع
+    function initStoreIdentity() {
+      document.title = `${storeConfig.storeName} | ${storeConfig.storeSubtitle}`;
+
+      buildLogoBlock(document.getElementById("navLogoContainer"), false);
+      buildLogoBlock(document.querySelector(".js-mobile-logo-container"), true);
+      buildLogoBlock(document.querySelector(".js-drawer-logo-container"), true);
+
+      // تحديث اسم المتجر وروابط التواصل
       const footerStoreName = document.getElementById("footerStoreName");
       if (footerStoreName) footerStoreName.textContent = storeConfig.storeName;
+
+      const drawerWaBtn = document.getElementById("mobileDrawerWhatsappBtn");
+      if (drawerWaBtn && storeConfig.whatsappNumber) {
+        drawerWaBtn.href = `https://wa.me/${storeConfig.whatsappNumber}`;
+      }
 
       const igUrl = (storeConfig.instagramUrl || "").trim();
       ["footerInstagramLink", "navInstagramLink", "mobileInstagramLink", "aboutInstagramLink"].forEach((id) => {
@@ -1549,7 +1743,7 @@
     }
 
     /*************************************************************************
-     * 6.5) التنقل في الشريط العلوي والقوائم المنسدلة ونافذة "من نحن"
+     * 6.5) التنقل في الشريط العلوي والقائمة الجانبية المنزلقة ونافذة "من نحن"
      *************************************************************************/
     window.closeAllNavDropdowns = function () {
       document.querySelectorAll(".nav-dropdown-menu").forEach((menu) => {
@@ -1576,31 +1770,50 @@
       }
     };
 
-    window.closeMobileMenu = function () {
-      const menu = document.getElementById("mobileNavMenu");
-      const openIcon = document.getElementById("mobileMenuIconOpen");
-      const closeIcon = document.getElementById("mobileMenuIconClose");
+    window.openMobileMenu = function () {
+      if (isMobileMenuOpen()) return;
+      const overlay = document.getElementById("mobileDrawerOverlay");
+      const drawer = document.getElementById("mobileNavDrawer");
       const btn = document.getElementById("mobileMenuToggleBtn");
-      if (!menu) return;
+      if (!overlay || !drawer) return;
 
-      menu.classList.add("hidden");
-      if (openIcon) openIcon.classList.remove("hidden");
-      if (closeIcon) closeIcon.classList.add("hidden");
+      overlay.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        overlay.classList.remove("opacity-0");
+        drawer.classList.remove("translate-x-full");
+      });
+      if (btn) btn.setAttribute("aria-expanded", "true");
+      pushModalHistory("mobileMenu");
+      syncBodyScrollLock();
+    };
+
+    window.closeMobileMenu = function (fromPopstate = false) {
+      if (!isMobileMenuOpen()) return;
+      const overlay = document.getElementById("mobileDrawerOverlay");
+      const drawer = document.getElementById("mobileNavDrawer");
+      const btn = document.getElementById("mobileMenuToggleBtn");
+      if (!overlay || !drawer) return;
+
+      overlay.classList.add("opacity-0");
+      drawer.classList.add("translate-x-full");
       if (btn) btn.setAttribute("aria-expanded", "false");
+
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+        syncBodyScrollLock();
+      }, 300);
+
+      if (!fromPopstate) {
+        popModalHistoryIfTop("mobileMenu");
+      }
     };
 
     window.toggleMobileMenu = function () {
-      const menu = document.getElementById("mobileNavMenu");
-      const openIcon = document.getElementById("mobileMenuIconOpen");
-      const closeIcon = document.getElementById("mobileMenuIconClose");
-      const btn = document.getElementById("mobileMenuToggleBtn");
-      if (!menu) return;
-
-      const willOpen = menu.classList.contains("hidden");
-      menu.classList.toggle("hidden", !willOpen);
-      if (openIcon) openIcon.classList.toggle("hidden", willOpen);
-      if (closeIcon) closeIcon.classList.toggle("hidden", !willOpen);
-      if (btn) btn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if (isMobileMenuOpen()) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
     };
 
     window.toggleMobileAccordion = function (contentId, arrowId) {
@@ -1611,7 +1824,7 @@
       if (arrow) arrow.classList.toggle("rotate-180");
     };
 
-    // تعبئة قائمة "تسوق حسب الماركة" في الكمبيوتر والموبايل
+    // تعبئة قائمة "تسوق حسب الماركة" في الكمبيوتر والهاتف
     function renderNavBrandMenus() {
       const desktopList = document.getElementById("desktopBrandsDropdownList");
       const mobileList = document.getElementById("mobileBrandsList");
@@ -1651,18 +1864,97 @@
         mobileList.innerHTML = brandsData
           .map((brand) => {
             const safeBrandId = escapeJsStr(brand.brandId);
+            const count = (brand.products || []).length;
             return `
               <button
                 type="button"
                 onclick="selectBrandFromNav('${safeBrandId}'); closeMobileMenu();"
-                class="px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-purple-500/25 border border-white/10 text-xs font-extrabold text-white transition-colors cursor-pointer"
+                class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.06] hover:bg-purple-500/25 border border-white/10 text-xs font-extrabold text-white transition-colors cursor-pointer"
               >
-                ${escapeHtml(brand.brandName)}
+                <span>${escapeHtml(brand.brandName)}</span>
+                <span class="text-[10px] font-bold text-cyan-300">${count}</span>
               </button>
             `;
           })
           .join("");
       }
+    }
+
+    // توليد قسم بطاقات الماركات ("تسوّق حسب الماركة" بعمودين على الهاتف)
+    function renderBrandsShowcase() {
+      const grid = document.getElementById("brandsShowcaseGrid");
+      const brandsCountEl = document.getElementById("heroBrandsCount");
+      const productsCountEl = document.getElementById("heroProductsCount");
+
+      const totalBrands = brandsData.length;
+      const totalProducts = brandsData.reduce(
+        (sum, brand) => sum + (Array.isArray(brand.products) ? brand.products.length : 0),
+        0
+      );
+
+      if (brandsCountEl) brandsCountEl.textContent = totalBrands;
+      if (productsCountEl) productsCountEl.textContent = totalProducts > 0 ? `${totalProducts}+` : "0";
+
+      if (!grid) return;
+
+      if (!brandsData.length) {
+        grid.innerHTML = "";
+        return;
+      }
+
+      grid.innerHTML = brandsData
+        .map((brand) => {
+          const safeBrandId = escapeJsStr(brand.brandId);
+          const safeBrandName = escapeHtml(brand.brandName);
+          const count = Array.isArray(brand.products) ? brand.products.length : 0;
+          const countLabel = count === 1 ? "منتج واحد" : `${count} منتج`;
+          const brandLogo = (brand.logo || brand.brandLogo || "").trim();
+
+          return `
+            <button
+              type="button"
+              onclick="selectBrandFromNav('${safeBrandId}')"
+              class="group rounded-3xl glass-card p-3.5 sm:p-5 text-center border border-white/10 hover:border-purple-400/55 hover:-translate-y-1 hover:shadow-neon-mix transition-all duration-300 flex flex-col items-center justify-between gap-2.5 sm:gap-3 cursor-pointer active:scale-[0.98]"
+            >
+              <!-- حاوية شعار / اسم الماركة العلوي -->
+              <div class="w-full aspect-[16/9] rounded-2xl bg-gradient-to-br from-white/[0.06] to-white/[0.02] border border-white/[0.08] group-hover:border-cyan-400/30 flex items-center justify-center p-3 overflow-hidden relative transition-colors">
+                <div class="pointer-events-none absolute -top-6 -right-6 w-16 h-16 rounded-full bg-purple-500/15 blur-xl group-hover:bg-purple-500/25 transition-colors"></div>
+                <div class="pointer-events-none absolute -bottom-6 -left-6 w-16 h-16 rounded-full bg-cyan-500/15 blur-xl group-hover:bg-cyan-500/25 transition-colors"></div>
+                ${
+                  brandLogo
+                    ? `<img
+                        src="${escapeHtml(brandLogo)}"
+                        alt="${safeBrandName}"
+                        loading="lazy"
+                        class="relative z-10 max-h-full max-w-full object-contain"
+                      />`
+                    : `<span class="relative z-10 text-lg sm:text-2xl font-black tracking-wider uppercase bg-gradient-to-l from-purple-300 via-white to-cyan-300 bg-clip-text text-transparent truncate max-w-full px-1">
+                        ${safeBrandName}
+                      </span>`
+                }
+              </div>
+
+              <!-- اسم الماركة وعدد المنتجات -->
+              <div class="space-y-1">
+                <h2 class="text-sm sm:text-base font-black text-white group-hover:text-cyan-200 transition-colors">
+                  ${safeBrandName}
+                </h2>
+                <p class="text-[11px] sm:text-xs font-bold text-slate-400">
+                  ${countLabel}
+                </p>
+              </div>
+
+              <!-- رابط تسوّق الآن -->
+              <span class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold bg-gradient-to-l from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+                <span>تسوّق الآن</span>
+                <svg class="w-3.5 h-3.5 text-cyan-400 transition-transform duration-200 group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0l6 6m-6-6l6-6" />
+                </svg>
+              </span>
+            </button>
+          `;
+        })
+        .join("");
     }
 
     function closeOpenModalsForNavigation() {
@@ -1673,38 +1965,116 @@
       closeAllNavDropdowns();
     }
 
-    window.navigateToHome = function (event) {
+    // إظهار أو إخفاء واجهة الماركات مقابل واجهة الفيبات حسب العرض الحالي
+    function syncCatalogViewUI() {
+      const heroSection = document.getElementById("top");
+      const catalogHeader = document.getElementById("catalogViewHeader");
+      const catalogTitle = document.getElementById("catalogViewTitle");
+      const searchSection = document.getElementById("searchFilterSection");
+      const catalogMain = document.getElementById("brands-catalog");
+
+      const isHome = currentView === "home";
+
+      if (heroSection) heroSection.classList.toggle("hidden", !isHome);
+      if (catalogHeader) catalogHeader.classList.toggle("hidden", isHome);
+      if (searchSection) searchSection.classList.toggle("hidden", isHome);
+      if (catalogMain) catalogMain.classList.toggle("hidden", isHome);
+
+      if (catalogTitle && !isHome) {
+        if (currentView === "brand" && selectedBrandId) {
+          const matchedBrand = brandsData.find((b) => b.brandId === selectedBrandId);
+          catalogTitle.textContent = matchedBrand ? matchedBrand.brandName : "منتجات الماركة";
+        } else {
+          catalogTitle.textContent = "جميع المنتجات";
+        }
+      }
+    }
+
+    // فتح صفحة فيبات ماركة محددة وإخفاء الواجهة الرئيسية
+    window.openBrandView = function (brandId) {
+      closeOpenModalsForNavigation();
+      const wasHome = currentView === "home";
+
+      filterState.query = "";
+      filterState.inStockOnly = false;
+      const input = document.getElementById("productSearchInput");
+      if (input) input.value = "";
+      updateFilterControlsUI();
+
+      currentView = "brand";
+      selectedBrandId = brandId;
+      if (wasHome) {
+        pushModalHistory("catalog");
+      }
+
+      syncCatalogViewUI();
+      renderBrandBar();
+      renderProducts();
+      setupIntersectionObserver();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.navigateToHome = function (event, fromPopstate = false) {
       if (event) event.preventDefault();
       closeOpenModalsForNavigation();
+
+      const wasCatalog = currentView !== "home";
+      currentView = "home";
+      selectedBrandId = null;
+
+      syncCatalogViewUI();
+      renderBrandBar();
+      setupIntersectionObserver();
+
+      if (wasCatalog && !fromPopstate) {
+        popModalHistoryIfTop("catalog");
+      }
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     window.navigateToAllProducts = function (event) {
       if (event) event.preventDefault();
       closeOpenModalsForNavigation();
+
+      const wasHome = currentView === "home";
+      currentView = "all";
+      selectedBrandId = null;
+
+      if (wasHome) {
+        pushModalHistory("catalog");
+      }
+
       if (filterState.query || filterState.inStockOnly || filterState.sortBy !== "default") {
         resetAllFilters();
+      } else {
+        syncCatalogViewUI();
+        renderBrandBar();
+        renderProducts();
+        setupIntersectionObserver();
       }
-      const catalog = document.getElementById("searchFilterSection") || document.getElementById("brands-catalog");
-      if (catalog) {
-        catalog.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
     window.selectBrandFromNav = function (brandId) {
-      closeOpenModalsForNavigation();
-      // إعادة ضبط البحث إذا كانت الشركة مخفية بسبب بحث سابق
-      if (filterState.query || filterState.inStockOnly) {
-        resetAllFilters();
-      }
-      setTimeout(() => {
-        scrollToBrandSection(brandId);
-      }, 60);
+      openBrandView(brandId);
     };
 
     window.focusSearchBar = function () {
       closeOpenModalsForNavigation();
       closeMobileMenu();
+
+      if (currentView === "home") {
+        currentView = "all";
+        selectedBrandId = null;
+        pushModalHistory("catalog");
+        syncCatalogViewUI();
+        renderBrandBar();
+        renderProducts();
+        setupIntersectionObserver();
+      }
+
       const searchSection = document.getElementById("searchFilterSection");
       const searchBox = document.getElementById("searchFilterBox");
       const searchInput = document.getElementById("productSearchInput");
@@ -1789,8 +2159,12 @@
      *************************************************************************/
     function getFilteredBrandsData() {
       const query = filterState.query.trim().toLowerCase();
+      const sourceBrands =
+        currentView === "brand" && selectedBrandId
+          ? brandsData.filter((b) => b.brandId === selectedBrandId)
+          : brandsData;
 
-      return brandsData
+      return sourceBrands
         .map((brand) => {
           const brandNameLower = (brand.brandName || "").toLowerCase();
           const brandTaglineLower = (brand.brandTagline || "").toLowerCase();
@@ -1876,6 +2250,7 @@
       if (input) input.value = "";
       if (sortSelect) sortSelect.value = "default";
 
+      syncCatalogViewUI();
       updateFilterControlsUI();
       renderBrandBar();
       renderProducts();
@@ -1915,24 +2290,54 @@
       const container = document.getElementById("brandTabsContainer");
       if (!container) return;
 
-      const visibleBrands = getFilteredBrandsData();
+      const tabsBrands = currentView === "all" ? getFilteredBrandsData() : brandsData;
+      const activeKey =
+        currentView === "home"
+          ? "__home__"
+          : currentView === "brand" && selectedBrandId
+            ? selectedBrandId
+            : "__all__";
 
-      if (!visibleBrands.length) {
-        container.innerHTML = `<span class="text-xs font-bold text-slate-400 py-1">لا توجد شركات مطابقة للبحث الحالي</span>`;
-        return;
-      }
+      const activeClasses =
+        "bg-gradient-to-r from-purple-600 to-cyan-500 text-white border-transparent shadow-neon-mix";
+      const inactiveClasses =
+        "bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/[0.08] hover:text-white";
 
-      container.innerHTML = visibleBrands
+      const homeTabHTML = `
+        <button
+          type="button"
+          data-brand-target="__home__"
+          onclick="navigateToHome(event)"
+          class="brand-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold tracking-wide transition-all duration-200 cursor-pointer border ${
+            activeKey === "__home__" ? activeClasses : inactiveClasses
+          }"
+        >
+          الرئيسية
+        </button>
+      `;
+
+      const allTabHTML = `
+        <button
+          type="button"
+          data-brand-target="__all__"
+          onclick="navigateToAllProducts(event)"
+          class="brand-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold tracking-wide transition-all duration-200 cursor-pointer border ${
+            activeKey === "__all__" ? activeClasses : inactiveClasses
+          }"
+        >
+          جميع المنتجات
+        </button>
+      `;
+
+      const brandsTabsHTML = tabsBrands
         .map(
-          (brand, index) => `
+          (brand) => `
           <button
             type="button"
             data-brand-target="${escapeHtml(brand.brandId)}"
-            onclick="scrollToBrandSection('${escapeJsStr(brand.brandId)}')"
+            onclick="handleBrandBarClick('${escapeJsStr(brand.brandId)}')"
             class="brand-tab shrink-0 px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold tracking-wide transition-all duration-200 cursor-pointer border ${
-              index === 0
-                ? "bg-gradient-to-r from-purple-600 to-cyan-500 text-white border-transparent shadow-neon-mix"
-                : "bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/[0.08] hover:text-white"
+              activeKey === brand.brandId ? activeClasses : inactiveClasses
             }"
           >
             ${escapeHtml(brand.brandName)}
@@ -1940,9 +2345,27 @@
         `
         )
         .join("");
+
+      container.innerHTML = `${homeTabHTML}${allTabHTML}${brandsTabsHTML}`;
     }
 
+    window.handleBrandBarClick = function (brandId) {
+      if (currentView === "all") {
+        const target = document.getElementById(brandId);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          setActiveBrandTab(brandId);
+          return;
+        }
+      }
+      openBrandView(brandId);
+    };
+
     window.scrollToBrandSection = function (brandId) {
+      if (currentView !== "all") {
+        openBrandView(brandId);
+        return;
+      }
       const target = document.getElementById(brandId);
       if (target) {
         target.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -1970,6 +2393,8 @@
         brandObserver.disconnect();
         brandObserver = null;
       }
+
+      if (currentView !== "all") return;
 
       const sections = document.querySelectorAll(".brand-section");
       if (!sections.length || typeof IntersectionObserver === "undefined") return;
@@ -2244,9 +2669,17 @@
 
       mainContainer.innerHTML = filteredBrands
         .map((brand) => {
-          const cardsHTML = (brand.products || [])
-            .map((product) => buildProductCardHTML(product, brand.brandName, "action"))
-            .join("");
+          const productsList = brand.products || [];
+          const cardsHTML = productsList.length
+            ? productsList
+                .map((product) => buildProductCardHTML(product, brand.brandName, "action"))
+                .join("")
+            : `
+              <div class="col-span-full py-10 px-6 rounded-3xl glass-card border border-white/[0.08] text-center space-y-1.5">
+                <p class="text-sm font-extrabold text-slate-300">لا توجد منتجات مضافة لهذه الشركة حالياً</p>
+                <p class="text-xs text-slate-500">سيتم إضافة النكهات المتوفرة قريباً.</p>
+              </div>
+            `;
 
           return `
             <section id="${escapeHtml(brand.brandId)}" class="brand-section space-y-6">
@@ -2264,7 +2697,7 @@
                   </div>
                 </div>
                 <span class="text-xs font-bold text-cyan-300/90 bg-cyan-500/10 border border-cyan-500/25 px-3 py-1 rounded-full self-start sm:self-auto">
-                  ${(brand.products || []).length} منتجات
+                  ${productsList.length} منتجات
                 </span>
               </div>
 
@@ -2376,21 +2809,21 @@
     }
 
     function updateWishlistUI() {
-      const countBadge = document.getElementById("navWishlistCount");
       const clearBtn = document.getElementById("clearWishlistBtn");
       const modalContent = document.getElementById("wishlistModalContent");
       const count = wishlist.size;
 
-      if (countBadge) {
-        countBadge.textContent = count;
+      // تحديث شارة المفضلة في كل من شريط الهاتف والكمبيوتر
+      document.querySelectorAll(".js-wishlist-count").forEach((badge) => {
+        badge.textContent = count;
         if (count > 0) {
-          countBadge.classList.remove("hidden");
-          countBadge.classList.add("flex");
+          badge.classList.remove("hidden");
+          badge.classList.add("flex");
         } else {
-          countBadge.classList.add("hidden");
-          countBadge.classList.remove("flex");
+          badge.classList.add("hidden");
+          badge.classList.remove("flex");
         }
-      }
+      });
 
       if (clearBtn) {
         clearBtn.classList.toggle("hidden", count === 0);
@@ -2758,9 +3191,12 @@
       const { items, totalItems, totalPrice } = getCartSummary();
       const formattedTotal = formatPrice(totalPrice);
 
-      // 1. تحديث الشريط العلوي
-      document.getElementById("navCartCount").textContent = totalItems;
-      document.getElementById("navCartTotal").textContent = formattedTotal;
+      // 1. تحديث عدّاد السلة في الهاتف والكمبيوتر
+      document.querySelectorAll(".js-cart-count").forEach((el) => {
+        el.textContent = totalItems;
+      });
+      const navCartTotal = document.getElementById("navCartTotal");
+      if (navCartTotal) navCartTotal.textContent = formattedTotal;
 
       // 2. تحديث الشريط السفلي العائم
       const floatingBar = document.getElementById("floatingCartBar");
