@@ -650,6 +650,19 @@
       </button>
 
       <div class="flex items-center gap-2">
+        <button
+          id="shareBrandBtn"
+          type="button"
+          onclick="shareCurrentBrand()"
+          aria-label="مشاركة رابط الماركة"
+          class="hidden items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-xs sm:text-sm font-extrabold text-cyan-200 transition-all active:scale-95 cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span>مشاركة الماركة</span>
+        </button>
+
         <span id="catalogViewTitle" class="px-3.5 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/35 text-xs sm:text-sm font-extrabold text-purple-200">
           جميع المنتجات
         </span>
@@ -865,9 +878,28 @@
 
       <!-- نموذج بيانات التوصيل (يظهر فقط عند وجود منتجات) -->
       <div id="deliveryFormSection" class="hidden space-y-4 pt-4 border-t border-white/10">
-        <div class="flex items-center gap-2">
-          <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-purple-500 to-cyan-400"></span>
-          <h3 class="text-sm font-extrabold text-white">بيانات التوصيل</h3>
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-1.5 h-5 rounded-full bg-gradient-to-b from-purple-500 to-cyan-400"></span>
+            <h3 class="text-sm font-extrabold text-white">بيانات التوصيل</h3>
+          </div>
+
+          <button
+            id="clearCustomerInfoBtn"
+            type="button"
+            onclick="clearSavedCustomerInfo()"
+            class="hidden px-2.5 py-1 rounded-lg bg-white/[0.05] hover:bg-rose-500/20 border border-white/10 text-[11px] font-bold text-slate-300 hover:text-rose-200 transition-colors cursor-pointer"
+          >
+            مسح البيانات
+          </button>
+        </div>
+
+        <!-- إشعار لطيف عند وجود بيانات محفوظة تلقائياً -->
+        <div id="savedCustomerInfoBadge" class="hidden items-center gap-2 px-3 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/25 text-[11px] font-bold text-cyan-200">
+          <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>بياناتك محفوظة تلقائياً لتسهيل طلباتك القادمة.</span>
         </div>
 
         <!-- رسالة خطأ عند نقص الحقول المطلوبة -->
@@ -883,6 +915,7 @@
             <input
               id="customerName"
               type="text"
+              autocomplete="name"
               placeholder="مثال: أحمد محمد"
               class="w-full px-4 py-3 rounded-xl bg-white/[0.05] border border-white/10 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors"
             />
@@ -897,6 +930,7 @@
               id="customerPhone"
               type="tel"
               inputmode="tel"
+              autocomplete="tel"
               placeholder="مثال: 09XXXXXXXX"
               class="w-full px-4 py-3 rounded-xl bg-white/[0.05] border border-white/10 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors dir-ltr text-right"
             />
@@ -909,6 +943,7 @@
             <input
               id="customerAddress"
               type="text"
+              autocomplete="street-address"
               placeholder="مثال: دمشق - المزة - جانب..."
               class="w-full px-4 py-3 rounded-xl bg-white/[0.05] border border-white/10 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500 transition-colors"
             />
@@ -1115,6 +1150,19 @@
         </button>
 
         <div class="flex items-center gap-2">
+          <button
+            id="detailShareBtn"
+            type="button"
+            onclick="shareCurrentProduct()"
+            aria-label="مشاركة رابط الفيب"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-xs font-extrabold text-cyan-200 transition-all active:scale-95 cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5 text-cyan-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>مشاركة</span>
+          </button>
+
           <span id="detailHeaderBrand" class="px-3.5 py-1.5 rounded-full bg-purple-500/15 border border-purple-500/35 text-xs font-extrabold text-purple-300 tracking-wide"></span>
         </div>
       </div>
@@ -1259,6 +1307,7 @@
     const CART_STORAGE_KEY = "vape_store_cart_v1";
     const WISHLIST_STORAGE_KEY = "vape_store_wishlist_v1";
     const AGE_STORAGE_KEY = "vape_store_age_verified_v1";
+    const CUSTOMER_INFO_STORAGE_KEY = "vape_store_customer_info_v1";
 
     // خريطة سريعة للوصول لأي منتج عبر معرّفه (id)
     const productsMap = new Map();
@@ -1282,10 +1331,11 @@
     let toastTimer = null;
     let currentOpenProductId = null;
     let brandObserver = null;
+    let hasHandledInitialUrlParams = false;
     // عداد لضبط سجل التصفح عند إغلاق النوافذ من الواجهة مقابل زر الرجوع في الهاتف
     let pendingHistoryBacks = 0;
 
-    // دوال قراءة وكتابة آمنة للـ localStorage و sessionStorage
+    // دوال قراءة وكتابة وحذف آمنة للـ localStorage و sessionStorage
     function safeStorageGet(storage, key) {
       try {
         return storage.getItem(key);
@@ -1297,6 +1347,14 @@
     function safeStorageSet(storage, key, value) {
       try {
         storage.setItem(key, value);
+      } catch (err) {
+        // تجاهل الخطأ في حال كان التخزين معطلاً
+      }
+    }
+
+    function safeStorageRemove(storage, key) {
+      try {
+        storage.removeItem(key);
       } catch (err) {
         // تجاهل الخطأ في حال كان التخزين معطلاً
       }
@@ -1403,11 +1461,200 @@
     };
 
     /*************************************************************************
-     * 3.6) إدارة زر الرجوع في الموبايل (Mobile Back Button History Support)
+     * 3.6) الروابط المباشرة (?product=id و ?brand=id) + المشاركة + زر الرجوع
      *************************************************************************/
-    function pushModalHistory(modalName) {
+    function isHttpPage() {
+      return window.location.protocol === "http:" || window.location.protocol === "https:";
+    }
+
+    function getBaseStoreUrl() {
+      if (isHttpPage()) {
+        return `${window.location.origin}${window.location.pathname}`;
+      }
+      return "https://abod505.github.io/puff-zone/";
+    }
+
+    function buildShareUrl(params = {}) {
+      const url = new URL(getBaseStoreUrl());
+      if (params.product) {
+        url.searchParams.set("product", params.product);
+      } else if (params.brand) {
+        url.searchParams.set("brand", params.brand);
+      }
+      return url.toString();
+    }
+
+    function getUrlForCurrentState() {
+      if (currentOpenProductId) {
+        return buildShareUrl({ product: currentOpenProductId });
+      }
+      if (currentView === "brand" && selectedBrandId) {
+        return buildShareUrl({ brand: selectedBrandId });
+      }
+      return buildShareUrl({});
+    }
+
+    function syncUrlWithCurrentState() {
+      if (!isHttpPage()) return;
       try {
-        window.history.pushState({ puffModal: modalName }, "");
+        window.history.replaceState(window.history.state, "", getUrlForCurrentState());
+      } catch (err) {
+        // تجاهل الخطأ في البيئات المقيدة
+      }
+    }
+
+    async function copyTextToClipboard(text) {
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (err) {
+          // ننتقل للطريقة الاحتياطية أدناه
+        }
+      }
+
+      try {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = text;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, tempInput.value.length);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        return ok;
+      } catch (err) {
+        return false;
+      }
+    }
+
+    async function shareStoreLink({ url, title, text, copiedMessage }) {
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title, text, url });
+          return;
+        } catch (err) {
+          // إذا أغلق المستخدم نافذة المشاركة بنفسه لا نعرض إشعاراً
+          if (err && err.name === "AbortError") {
+            return;
+          }
+        }
+      }
+
+      const copied = await copyTextToClipboard(url);
+      if (copied) {
+        showToast(copiedMessage || "تم نسخ الرابط بنجاح 🔗");
+      } else {
+        showToast("تعذر نسخ الرابط تلقائياً");
+      }
+    }
+
+    window.shareProduct = function (productId, event) {
+      if (event) event.stopPropagation();
+      const product = productsMap.get(productId);
+      if (!product) return;
+
+      const shareUrl = buildShareUrl({ product: product.id });
+      shareStoreLink({
+        url: shareUrl,
+        title: `${product.name} | ${storeConfig.storeName}`,
+        text: `${product.name} (${formatPrice(product.price)}) من متجر ${storeConfig.storeName}`,
+        copiedMessage: "تم نسخ رابط الفيب بنجاح 🔗",
+      });
+    };
+
+    window.shareCurrentProduct = function () {
+      if (!currentOpenProductId) return;
+      shareProduct(currentOpenProductId);
+    };
+
+    window.shareBrand = function (brandId, event) {
+      if (event) event.stopPropagation();
+      const brand = brandsData.find((b) => b.brandId === brandId);
+      if (!brand) return;
+
+      const shareUrl = buildShareUrl({ brand: brand.brandId });
+      shareStoreLink({
+        url: shareUrl,
+        title: `${brand.brandName} | ${storeConfig.storeName}`,
+        text: `تصفح جميع منتجات ماركة ${brand.brandName} في متجر ${storeConfig.storeName}`,
+        copiedMessage: `تم نسخ رابط ماركة ${brand.brandName} 🔗`,
+      });
+    };
+
+    window.shareCurrentBrand = function () {
+      if (currentView !== "brand" || !selectedBrandId) return;
+      shareBrand(selectedBrandId);
+    };
+
+    function handleInitialUrlParams() {
+      if (hasHandledInitialUrlParams) return;
+      hasHandledInitialUrlParams = true;
+
+      let params;
+      try {
+        params = new URLSearchParams(window.location.search);
+      } catch (err) {
+        return;
+      }
+
+      const productParam = (params.get("product") || "").trim();
+      const brandParam = (params.get("brand") || "").trim();
+
+      if (productParam && productsMap.has(productParam)) {
+        const product = productsMap.get(productParam);
+        currentView = "brand";
+        selectedBrandId = product.brandId;
+        syncCatalogViewUI();
+        renderBrandBar();
+        renderProducts();
+        setupIntersectionObserver();
+
+        if (isHttpPage()) {
+          try {
+            window.history.replaceState(
+              { puffModal: "directBase" },
+              "",
+              buildShareUrl({ brand: product.brandId })
+            );
+          } catch (err) {
+            // تجاهل الخطأ
+          }
+        }
+
+        openProductDetail(product.id);
+        return;
+      }
+
+      if (brandParam) {
+        const brandParamLower = brandParam.toLowerCase();
+        const matchedBrand = brandsData.find(
+          (b) =>
+            (b.brandId || "").toLowerCase() === brandParamLower ||
+            (b.brandName || "").toLowerCase() === brandParamLower
+        );
+
+        if (matchedBrand) {
+          currentView = "brand";
+          selectedBrandId = matchedBrand.brandId;
+          syncCatalogViewUI();
+          renderBrandBar();
+          renderProducts();
+          setupIntersectionObserver();
+          syncUrlWithCurrentState();
+        }
+      }
+    }
+
+    function pushModalHistory(modalName, targetUrl = null) {
+      try {
+        if (targetUrl && isHttpPage()) {
+          window.history.pushState({ puffModal: modalName }, "", targetUrl);
+        } else {
+          window.history.pushState({ puffModal: modalName }, "");
+        }
       } catch (err) {
         // تجاهل الخطأ في البيئات المقيدة
       }
@@ -1418,10 +1665,12 @@
         if (window.history.state && window.history.state.puffModal === modalName) {
           pendingHistoryBacks += 1;
           window.history.back();
+          return true;
         }
       } catch (err) {
         // تجاهل الخطأ
       }
+      return false;
     }
 
     function isModalVisible(id) {
@@ -1508,6 +1757,7 @@
       updateCartUI();
       updateWishlistUI();
       setupIntersectionObserver();
+      handleInitialUrlParams();
     }
 
     function loadPreviewFallbackData() {
@@ -1970,18 +2220,30 @@
       const heroSection = document.getElementById("top");
       const catalogHeader = document.getElementById("catalogViewHeader");
       const catalogTitle = document.getElementById("catalogViewTitle");
+      const shareBrandBtn = document.getElementById("shareBrandBtn");
       const searchSection = document.getElementById("searchFilterSection");
       const catalogMain = document.getElementById("brands-catalog");
 
       const isHome = currentView === "home";
+      const isSingleBrand = currentView === "brand" && Boolean(selectedBrandId);
 
       if (heroSection) heroSection.classList.toggle("hidden", !isHome);
       if (catalogHeader) catalogHeader.classList.toggle("hidden", isHome);
       if (searchSection) searchSection.classList.toggle("hidden", isHome);
       if (catalogMain) catalogMain.classList.toggle("hidden", isHome);
 
+      if (shareBrandBtn) {
+        if (isSingleBrand) {
+          shareBrandBtn.classList.remove("hidden");
+          shareBrandBtn.classList.add("inline-flex");
+        } else {
+          shareBrandBtn.classList.add("hidden");
+          shareBrandBtn.classList.remove("inline-flex");
+        }
+      }
+
       if (catalogTitle && !isHome) {
-        if (currentView === "brand" && selectedBrandId) {
+        if (isSingleBrand) {
           const matchedBrand = brandsData.find((b) => b.brandId === selectedBrandId);
           catalogTitle.textContent = matchedBrand ? matchedBrand.brandName : "منتجات الماركة";
         } else {
@@ -2004,7 +2266,9 @@
       currentView = "brand";
       selectedBrandId = brandId;
       if (wasHome) {
-        pushModalHistory("catalog");
+        pushModalHistory("catalog", buildShareUrl({ brand: brandId }));
+      } else {
+        syncUrlWithCurrentState();
       }
 
       syncCatalogViewUI();
@@ -2027,7 +2291,12 @@
       setupIntersectionObserver();
 
       if (wasCatalog && !fromPopstate) {
-        popModalHistoryIfTop("catalog");
+        const popped = popModalHistoryIfTop("catalog");
+        if (!popped) {
+          syncUrlWithCurrentState();
+        }
+      } else {
+        syncUrlWithCurrentState();
       }
 
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2042,7 +2311,9 @@
       selectedBrandId = null;
 
       if (wasHome) {
-        pushModalHistory("catalog");
+        pushModalHistory("catalog", buildShareUrl({}));
+      } else {
+        syncUrlWithCurrentState();
       }
 
       if (filterState.query || filterState.inStockOnly || filterState.sortBy !== "default") {
@@ -2068,7 +2339,7 @@
       if (currentView === "home") {
         currentView = "all";
         selectedBrandId = null;
-        pushModalHistory("catalog");
+        pushModalHistory("catalog", buildShareUrl({}));
         syncCatalogViewUI();
         renderBrandBar();
         renderProducts();
@@ -2441,6 +2712,24 @@
       `;
     }
 
+    // توليد زر مشاركة رابط المنتج المباشر على البطاقة
+    function getProductShareBtnHTML(productId, extraClasses = "") {
+      const safeJsId = escapeJsStr(productId);
+      return `
+        <button
+          type="button"
+          onclick="shareProduct('${safeJsId}', event)"
+          aria-label="مشاركة رابط الفيب"
+          title="مشاركة رابط الفيب"
+          class="w-9 h-9 rounded-xl backdrop-blur-md border bg-[#0A0A0F]/75 border-white/15 text-slate-300 hover:border-cyan-400/50 hover:text-cyan-300 flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer ${extraClasses}"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+        </button>
+      `;
+    }
+
     // توليد زر الإضافة أو أزرار الكمية (+ / -) لبطاقة المنتج وصفحة التفاصيل والمفضلة
     function getProductActionHTML(product) {
       if (!product.inStock) {
@@ -2543,8 +2832,9 @@
               ${safeBrandName}
             </span>
 
-            <!-- زر إضافة/إزالة من المفضلة -->
-            <div class="absolute top-3 left-3 z-10">
+            <!-- أزرار المفضلة والمشاركة السريعة -->
+            <div class="absolute top-3 left-3 z-10 flex items-center gap-1.5">
+              ${getProductShareBtnHTML(product.id)}
               ${getWishlistHeartBtnHTML(product.id)}
             </div>
 
@@ -3056,7 +3346,9 @@
       });
 
       if (wasHidden) {
-        pushModalHistory("detail");
+        pushModalHistory("detail", buildShareUrl({ product: productId }));
+      } else {
+        syncUrlWithCurrentState();
       }
       syncBodyScrollLock();
     };
@@ -3073,7 +3365,12 @@
       }, 280);
 
       if (!fromPopstate) {
-        popModalHistoryIfTop("detail");
+        const popped = popModalHistoryIfTop("detail");
+        if (!popped) {
+          syncUrlWithCurrentState();
+        }
+      } else {
+        syncUrlWithCurrentState();
       }
     };
 
@@ -3343,6 +3640,98 @@
     }
 
     /*************************************************************************
+     * 9.5) حفظ واسترجاع بيانات التوصيل للزبون الدائم (localStorage)
+     *************************************************************************/
+    function updateCustomerInfoSavedUI() {
+      const nameVal = (document.getElementById("customerName")?.value || "").trim();
+      const phoneVal = (document.getElementById("customerPhone")?.value || "").trim();
+      const addressVal = (document.getElementById("customerAddress")?.value || "").trim();
+      const hasAnyData = Boolean(nameVal || phoneVal || addressVal);
+
+      const clearBtn = document.getElementById("clearCustomerInfoBtn");
+      const badge = document.getElementById("savedCustomerInfoBadge");
+
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !hasAnyData);
+      }
+
+      if (badge) {
+        const isComplete = Boolean(nameVal && phoneVal && addressVal);
+        if (isComplete) {
+          badge.classList.remove("hidden");
+          badge.classList.add("flex");
+        } else {
+          badge.classList.add("hidden");
+          badge.classList.remove("flex");
+        }
+      }
+    }
+
+    function loadCustomerInfoFromStorage() {
+      const raw = safeStorageGet(localStorage, CUSTOMER_INFO_STORAGE_KEY);
+      if (!raw) {
+        updateCustomerInfoSavedUI();
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          const nameInput = document.getElementById("customerName");
+          const phoneInput = document.getElementById("customerPhone");
+          const addressInput = document.getElementById("customerAddress");
+
+          if (nameInput && typeof parsed.name === "string") nameInput.value = parsed.name;
+          if (phoneInput && typeof parsed.phone === "string") phoneInput.value = parsed.phone;
+          if (addressInput && typeof parsed.address === "string") addressInput.value = parsed.address;
+        }
+      } catch (err) {
+        // تجاهل البيانات التالفة إن وجدت
+      }
+
+      updateCustomerInfoSavedUI();
+    }
+
+    function saveCustomerInfoToStorage(trimValues = false) {
+      const nameInput = document.getElementById("customerName");
+      const phoneInput = document.getElementById("customerPhone");
+      const addressInput = document.getElementById("customerAddress");
+      if (!nameInput || !phoneInput || !addressInput) return;
+
+      const name = trimValues ? nameInput.value.trim() : nameInput.value;
+      const phone = trimValues ? phoneInput.value.trim() : phoneInput.value;
+      const address = trimValues ? addressInput.value.trim() : addressInput.value;
+
+      if (!name.trim() && !phone.trim() && !address.trim()) {
+        safeStorageRemove(localStorage, CUSTOMER_INFO_STORAGE_KEY);
+      } else {
+        safeStorageSet(
+          localStorage,
+          CUSTOMER_INFO_STORAGE_KEY,
+          JSON.stringify({ name, phone, address })
+        );
+      }
+
+      updateCustomerInfoSavedUI();
+    }
+
+    window.clearSavedCustomerInfo = function () {
+      const nameInput = document.getElementById("customerName");
+      const phoneInput = document.getElementById("customerPhone");
+      const addressInput = document.getElementById("customerAddress");
+      const notesInput = document.getElementById("customerNotes");
+
+      if (nameInput) nameInput.value = "";
+      if (phoneInput) phoneInput.value = "";
+      if (addressInput) addressInput.value = "";
+      if (notesInput) notesInput.value = "";
+
+      safeStorageRemove(localStorage, CUSTOMER_INFO_STORAGE_KEY);
+      updateCustomerInfoSavedUI();
+      showToast("تم مسح بيانات التوصيل المحفوظة");
+    };
+
+    /*************************************************************************
      * 10) تجميع الطلب وإرساله عبر واتساب مع تشفير encodeURIComponent
      *************************************************************************/
     function handleSendWhatsAppOrder() {
@@ -3376,6 +3765,7 @@
       }
 
       errorBox.classList.add("hidden");
+      saveCustomerInfoToStorage(true);
 
       const lines = [
         `مرحباً ${storeConfig.storeName}، أود تأكيد طلب Vape جديد:`,
@@ -3421,10 +3811,13 @@
       // 2. التحقق من العمر (+18)
       initAgeGate();
 
-      // 3. جلب الشركات والمنتجات من products.json ثم بناء الواجهة والسلة والمفضلة تلقائياً
+      // 3. استرجاع بيانات التوصيل المحفوظة للزبون الدائم
+      loadCustomerInfoFromStorage();
+
+      // 4. جلب الشركات والمنتجات من products.json ثم بناء الواجهة والسلة والمفضلة تلقائياً
       loadProductsData();
 
-      // 4. ربط أزرار السلة والتوصيل والصفحات المنبثقة
+      // 5. ربط أزرار السلة والتوصيل والصفحات المنبثقة
       document.getElementById("openCartBtn").addEventListener("click", openCartDrawer);
       document.getElementById("floatingCartBtn").addEventListener("click", openCartDrawer);
       document.getElementById("closeCartBtn").addEventListener("click", () => closeCartDrawer());
@@ -3469,13 +3862,14 @@
         }
       });
 
-      // إخفاء رسالة الخطأ فور بدء المستخدم بالكتابة في حقول التوصيل
+      // إخفاء رسالة الخطأ وحفظ بيانات التوصيل تلقائياً فور الكتابة
       ["customerName", "customerPhone", "customerAddress"].forEach((fieldId) => {
         document.getElementById(fieldId).addEventListener("input", () => {
           const errorBox = document.getElementById("formErrorBox");
           if (!errorBox.classList.contains("hidden")) {
             errorBox.classList.add("hidden");
           }
+          saveCustomerInfoToStorage(false);
         });
       });
 
