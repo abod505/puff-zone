@@ -662,6 +662,32 @@
       >
         <!-- يتم توليد بطاقات الماركات تلقائياً من products.json -->
       </div>
+
+      <!-- ==================== شبكة «الأكثر طلباً»: نكهات مختارة من Kief و Al Fakher ==================== -->
+      <div class="space-y-4 sm:space-y-5">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-2 h-8 rounded-full bg-gradient-to-b from-amber-400 to-fuchsia-500 shadow-[0_0_18px_rgba(251,191,36,0.35)]"></span>
+            <div>
+              <h2 class="text-xl sm:text-3xl font-black text-white leading-tight">
+                الأكثر
+                <span class="bg-gradient-to-l from-amber-300 via-fuchsia-400 to-purple-400 bg-clip-text text-transparent">طلباً</span>
+              </h2>
+              <p class="text-[11px] sm:text-sm text-slate-400 mt-0.5">نكهات مختارة من Kief و Al Fakher — أضفها لطلبك بضغطة واحدة.</p>
+            </div>
+          </div>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/25 text-[11px] font-extrabold text-amber-300 shrink-0">
+            🔥 الأكثر مبيعاً
+          </span>
+        </div>
+
+        <!-- شبكة بطاقات المنتجات المميزة (تُبنى بنفس بطاقة المتجر ونفس سلوك السلة) -->
+        <div id="featuredProductsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 lg:gap-6">
+          <div class="col-span-full py-8 flex items-center justify-center">
+            <div class="w-8 h-8 rounded-full border-4 border-purple-500/30 border-t-cyan-400 animate-spin"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1775,6 +1801,7 @@
       renderBrandsShowcase();
       syncCatalogViewUI();
       renderProducts();
+      renderFeaturedProducts();
       updateCartUI();
       updateWishlistUI();
       handleInitialUrlParams();
@@ -2755,7 +2782,7 @@
 
       return `
         <article
-          id="${actionPrefix === "action" ? `card-${safeId}` : `wishlist-card-${safeId}`}"
+          id="${actionPrefix === "action" ? `card-${safeId}` : `${actionPrefix}-card-${safeId}`}"
           class="group relative flex flex-col rounded-2xl sm:rounded-3xl glass-card overflow-hidden transition-all duration-300 ${
             outOfStock
               ? "opacity-60 grayscale-[35%]"
@@ -2849,6 +2876,40 @@
           </div>
         </article>
       `;
+    }
+
+    /*************************************************************************
+     * 7.5) قسم «الأكثر طلباً» في الواجهة الرئيسية
+     * نكهات مختارة من Kief و Al Fakher فقط، بنفس بطاقة المتجر ونفس منطق السلة
+     *************************************************************************/
+    const FEATURED_PRODUCT_IDS = [
+      "Kief-kief-king-50000-puffs-mxmfc4wq", // Kief - توت أزرق وتوت أحمر
+      "Al Fakher-al-fakher-hyper-max-pu-mxmgrjr2", // Al Fakher - لوش آيس
+      "Kief-kief-king-50000-puffs-mxmfrzbx", // Kief - علكة ونعنع
+      "Al Fakher-al-fakher-hyper-max-pu-mxmgti6h", // Al Fakher - توت أزرق حامض مع توت العليق
+      "Kief-kief-king-50000-puffs-mxmg3zyg", // Kief - ليتشي بارد
+      "Al Fakher-al-fakher-crown-bar-hy-mxmgvax7", // Al Fakher - تفاحتين
+      "Kief-kief-king-50000-puffs-mxmga32f", // Kief - دراق بارد
+      "Al Fakher-al-fakher-hyper-max-pu-mxmgyrm8" // Al Fakher - عنب
+    ];
+
+    function renderFeaturedProducts() {
+      const grid = document.getElementById("featuredProductsGrid");
+      if (!grid) return;
+
+      const cardsHTML = FEATURED_PRODUCT_IDS.map((id) => productsMap.get(id))
+        .filter((product) => Boolean(product))
+        .map((product) => buildProductCardHTML(product, product.brandName, "featured"))
+        .join("");
+
+      grid.innerHTML =
+        cardsHTML ||
+        `
+          <div class="col-span-full py-10 px-6 rounded-3xl glass-card border border-white/[0.08] text-center space-y-1.5">
+            <p class="text-sm font-extrabold text-slate-300">المنتجات المميزة ستظهر قريباً</p>
+            <p class="text-xs text-slate-500">تصفّح الماركات بالأعلى للوصول إلى كل النكهات.</p>
+          </div>
+        `;
     }
 
     // توليد أقسام الشركات والبطاقات
@@ -3413,6 +3474,9 @@
 
       const wishlistActionBox = document.getElementById(`wishlist-action-${productId}`);
       if (wishlistActionBox) wishlistActionBox.innerHTML = actionHTML;
+
+      const featuredActionBox = document.getElementById(`featured-${productId}`);
+      if (featuredActionBox) featuredActionBox.innerHTML = actionHTML;
 
       const detailActionBox = document.getElementById(`detail-action-${productId}`);
       if (detailActionBox) {
