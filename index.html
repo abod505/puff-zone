@@ -2841,7 +2841,11 @@
           filterCountEl.textContent =
             totalMatchedProducts === 0
               ? "لم يتم العثور على منتجات مطابقة"
-              : `تم العثور على ${arabicProductCount(totalMatchedProducts)}`;
+              : `تم العثور على ${
+                  totalMatchedProducts === 2
+                    ? "منتجين"
+                    : arabicProductCount(totalMatchedProducts)
+                }`;
         } else {
           filterStatusBar.classList.add("hidden");
         }
