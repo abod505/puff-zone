@@ -1801,7 +1801,7 @@
       renderBrandsShowcase();
       syncCatalogViewUI();
       renderProducts();
-      renderFeaturedProducts();
+      loadFeaturedIds().finally(() => renderFeaturedProducts());
       updateCartUI();
       updateWishlistUI();
       handleInitialUrlParams();
@@ -2882,7 +2882,7 @@
      * 7.5) قسم «الأكثر طلباً» في الواجهة الرئيسية
      * نكهات مختارة من Kief و Al Fakher فقط، بنفس بطاقة المتجر ونفس منطق السلة
      *************************************************************************/
-    const FEATURED_PRODUCT_IDS = [
+    let FEATURED_PRODUCT_IDS = [
       "Kief-kief-king-50000-puffs-mxmfc4wq", // Kief - توت أزرق وتوت أحمر
       "Al Fakher-al-fakher-hyper-max-pu-mxmgrjr2", // Al Fakher - لوش آيس
       "Kief-kief-king-50000-puffs-mxmfrzbx", // Kief - علكة ونعنع
@@ -2892,6 +2892,22 @@
       "Kief-kief-king-50000-puffs-mxmga32f", // Kief - دراق بارد
       "Al Fakher-al-fakher-hyper-max-pu-mxmgyrm8" // Al Fakher - عنب
     ];
+
+    // «الأكثر طلباً»: تُقرأ من featured.json (يعدّلها بوت التلجرام) مع رجوع للقائمة الثابتة
+    const FEATURED_FALLBACK_IDS = FEATURED_PRODUCT_IDS.slice();
+
+    async function loadFeaturedIds() {
+      try {
+        const res = await fetch(`featured.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) return;
+        const ids = await res.json();
+        if (Array.isArray(ids) && ids.length) {
+          FEATURED_PRODUCT_IDS = ids.filter((id) => typeof id === "string");
+        }
+      } catch (err) {
+        FEATURED_PRODUCT_IDS = FEATURED_FALLBACK_IDS.slice();
+      }
+    }
 
     function renderFeaturedProducts() {
       const grid = document.getElementById("featuredProductsGrid");
